@@ -1,0 +1,5 @@
+# מותר לכל מנוע חיפוש לסרוק את כל האתר
+User-agent: *
+Allow: /
+
+Sitemap: https://rachelbroner.co.il/sitemap.xml

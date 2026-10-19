@@ -5,3 +5,9 @@ DECISIONS.md
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# local / secrets
+.claude/
+.env
+.env.*
+!.env.example
