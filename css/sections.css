@@ -52,6 +52,14 @@
   margin-top: var(--sp-7);
 }
 
+/* ההצעה שמתחת לכפתורים — שורה שקטה, לא עוד כפתור */
+.hero__offer {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--c-ink-2);
+  text-align: center;
+}
+
 .hero__chips {
   display: flex;
   flex-wrap: wrap;
