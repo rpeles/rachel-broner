@@ -218,6 +218,7 @@ button.project__media:focus-visible .project__zoom-hint {
 /* תווית וטקסט באותה שורה — כרטיס צר, חוסך 3 שורות */
 .project__rows { margin-top: var(--sp-4); display: grid; gap: var(--sp-3); }
 .project__rows > div { font-size: var(--fs-sm); line-height: 1.8; }
+.project__quote-link { margin-top: var(--sp-4); font-size: var(--fs-sm); }
 .project__row-label {
   display: inline;
   margin-inline-end: 6px;
@@ -251,6 +252,8 @@ button.project__media:focus-visible .project__zoom-hint {
    הציטוט והטיפוגרפיה מתהדקים כדי שהטקסט ינשום. */
 @media (min-width: 1080px) {
   .testimonials--grid { grid-template-columns: repeat(3, 1fr); }
+  /* בדיוק ארבע המלצות: 2×2 במקום שורה של שלוש ועוד אחת לבד */
+  .testimonials--grid:has(> .testimonial:nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
 
   .testimonials--grid .testimonial:last-child:nth-child(odd) {
     grid-column: auto;

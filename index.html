@@ -148,7 +148,7 @@
       </a>
     </nav>
 
-    <a class="btn btn--primary btn--sm nav__cta" href="#contact">בואו נעשה סדר</a>
+    <a class="btn btn--primary btn--sm nav__cta" href="#contact">בואו נדבר</a>
 
     <button class="nav__toggle" id="navToggle" type="button"
             aria-expanded="false" aria-controls="mobileMenu" aria-label="פתיחת תפריט">
@@ -172,7 +172,7 @@
       ניוזלטר<span class="nav__link-out-icon" aria-hidden="true">↗</span>
     </a>
   </nav>
-  <a class="btn btn--primary btn--lg btn--block" href="#contact">בואו נעשה סדר</a>
+  <a class="btn btn--primary btn--lg btn--block" href="#contact">בואו נבדוק מה מתאים לכם</a>
 </div>
 
 <main id="main">
@@ -204,7 +204,7 @@
     </div>
 
     <div class="hero__actions reveal" data-delay="3">
-      <a class="btn btn--primary btn--lg" href="#contact">בואו נדבר</a>
+      <a class="btn btn--primary btn--lg" href="#contact">בואו נבדוק מה מתאים לכם</a>
       <a class="btn btn--ghost btn--lg" href="#work">לפרויקטים</a>
     </div>
 
@@ -319,44 +319,8 @@
 
     <div class="projects">
 
-      <!-- ===== פרויקט 1 — ועד בית (הדמיה חיה, נפתחת ב-iframe) ===== -->
+      <!-- ===== פרויקט 1 — CRM ואוטומציות (הדמיה חיה, נפתחת ב-iframe) ===== -->
       <article class="card project reveal">
-        <button class="project__media" type="button"
-                data-demo="demos/vaad-bayit.html"
-                data-caption="מערכת ניהול ועד בית — הדמיה אינטראקטיבית: גבייה, דיירים, הוצאות. נתונים לדוגמה"
-                aria-label="פתיחת הדמיה אינטראקטיבית של מערכת ועד הבית">
-          <img src="assets/projects/project-1.png"
-               alt="לוח הבקרה של מערכת ועד הבית: יתרת קופה, גבייה חודשית, חובות פתוחים וטבלת דירות בחוב"
-               loading="lazy" width="1832" height="912">
-          <span class="project__zoom-hint">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m9 18 6-6-6-6"/><circle cx="12" cy="12" r="10"/>
-            </svg>
-            להדמיה
-          </span>
-        </button>
-        <div class="project__body">
-          <span class="project__type">מערכת ניהול ועד בית</span>
-          <h3 class="card__title">ועד בית, בלי כאב ראש</h3>
-          <div class="project__rows">
-            <div>
-              <p class="project__row-label">האתגר</p>
-              <p class="project__row-text">מי אוהב לנהל ועד בית? גבייה מהדיירים, מעקב אחרי מי שילם ומי לא, הוצאות הבניין — והכול מתנהל באקסלים, בפנקס או בראש.</p>
-            </div>
-            <div>
-              <p class="project__row-label">הפתרון</p>
-              <p class="project__row-text">מערכת שמנהלת את הבניין כולו: דירות לפי קומות, הפרדה בין בעלים לשוכרים, תשלומים, הוצאות ודוחות — הכול במקום אחד.</p>
-            </div>
-            <div>
-              <p class="project__row-label">התוצאה</p>
-              <p class="project__row-text"> הגבייה מתבצעת בפשטות. רואים בשנייה מה יש בקופה, מי חייב וכמה — בלי לרדוף אחרי אף אחד.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- ===== פרויקט 2 — CRM ואוטומציות (הדמיה חיה, נפתחת ב-iframe) ===== -->
-      <article class="card project reveal" data-delay="1">
         <button class="project__media" type="button"
                 data-demo="demos/crm-finauto.html"
                 data-caption="מערכת CRM ואוטומציות למשרד פיננסי — הדמיה אינטראקטיבית, נתונים לדוגמה"
@@ -388,11 +352,16 @@
               <p class="project__row-text">שולחים טופס — והשאר קורה לבד. התיקייה נפתחת, ייפוי הכוח יוצא לחתימה ותזכורות הגבייה נשלחות בלי שאף אחד יזכור.</p>
             </div>
           </div>
+          <!-- מוביל להמלצה של הלקוחה על אותה מערכת (#t-gelbart בסקשן ההמלצות) -->
+          <a class="link-arrow project__quote-link" href="#t-gelbart">
+            מה הלקוחה אמרה
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </a>
         </div>
       </article>
 
-      <!-- ===== פרויקט 3 — מערכת דיוור (בעבודה; הדמיה מוקטנת להתרשמות) ===== -->
-      <article class="card project reveal" data-delay="2">
+      <!-- ===== פרויקט 2 — מערכת דיוור (באוויר; הדמיה מוקטנת להתרשמות) ===== -->
+      <article class="card project reveal" data-delay="1">
         <button class="project__media" type="button"
                 data-demo="demos/newsletter.html"
                 data-caption="מערכת דיוור — הדמיה מוקטנת: מנויים, כתיבת דיוור ושליחה עם מעקב פתיחות. נתונים לדוגמה"
@@ -420,8 +389,44 @@
               <p class="project__row-text">מערכת דיוור פרטית: ניהול מנויים, עורך מיילים מעוצב, שליחה ומעקב פתיחות — הכול בבעלות מלאה של הלקוחה.</p>
             </div>
             <div>
-              <p class="project__row-label">ובינתיים</p>
-              <p class="project__row-text">הפרויקט בעבודה — אבל אפשר כבר לשחק בהדמיה, בהשראת הניוזלטר שלי "סודות מהמקלדת".</p>
+              <p class="project__row-label">התוצאה</p>
+              <p class="project__row-text">המערכת כבר באוויר ומפעילה את הניוזלטר שלי "סודות מהמקלדת" — בלי מנוי חודשי ובלי תלות בשירות חיצוני. אפשר לשחק בהדמיה.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== פרויקט 3 — ועד בית (הדמיה חיה, נפתחת ב-iframe) ===== -->
+      <article class="card project reveal" data-delay="2">
+        <button class="project__media" type="button"
+                data-demo="demos/vaad-bayit.html"
+                data-caption="מערכת ניהול ועד בית — הדמיה אינטראקטיבית: גבייה, דיירים, הוצאות. נתונים לדוגמה"
+                aria-label="פתיחת הדמיה אינטראקטיבית של מערכת ועד הבית">
+          <img src="assets/projects/project-1.png"
+               alt="לוח הבקרה של מערכת ועד הבית: יתרת קופה, גבייה חודשית, חובות פתוחים וטבלת דירות בחוב"
+               loading="lazy" width="1832" height="912">
+          <span class="project__zoom-hint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"/><circle cx="12" cy="12" r="10"/>
+            </svg>
+            להדמיה
+          </span>
+        </button>
+        <div class="project__body">
+          <span class="project__type">מערכת ניהול ועד בית</span>
+          <h3 class="card__title">ועד בית, בלי כאב ראש</h3>
+          <div class="project__rows">
+            <div>
+              <p class="project__row-label">האתגר</p>
+              <p class="project__row-text">מי אוהב לנהל ועד בית? גבייה מהדיירים, מעקב אחרי מי שילם ומי לא, הוצאות הבניין — והכול מתנהל באקסלים, בפנקס או בראש.</p>
+            </div>
+            <div>
+              <p class="project__row-label">הפתרון</p>
+              <p class="project__row-text">מערכת שמנהלת את הבניין כולו: דירות לפי קומות, הפרדה בין בעלים לשוכרים, תשלומים, הוצאות ודוחות — הכול במקום אחד.</p>
+            </div>
+            <div>
+              <p class="project__row-label">התוצאה</p>
+              <p class="project__row-text"> הגבייה מתבצעת בפשטות. רואים בשנייה מה יש בקופה, מי חייב וכמה — בלי לרדוף אחרי אף אחד.</p>
             </div>
           </div>
         </div>
@@ -460,7 +465,7 @@
         </span>
         <span class="card__num">01</span>
         <h3 class="card__title">בונים ביחד</h3>
-        <p class="track__for">אתה בונה, אני מכוונת.</p>
+        <p class="track__for">אתם בונים, אני מכוונת.</p>
         <p class="card__text">
           למי שמאוד טכנולוגי ורוצה לבנות את המערכת בעצמו, אבל צריך מישהי מקצועית
           שתעשה סדר, תחשוב איתו, תכוון ותעזור לקבל את ההחלטות הנכונות בדרך.
@@ -491,7 +496,7 @@
           לאורך זמן ותעשה לך סדר, שליטה ושקט.
         </p>
         <div class="track__cta">
-          <a class="btn btn--primary btn--block" href="#contact">בואו נעשה סדר</a>
+          <a class="btn btn--primary btn--block" href="#contact">בואו נבדוק מה מתאים לכם</a>
         </div>
       </article>
 
@@ -549,6 +554,36 @@
 
         <blockquote class="testimonial__text">
           <p>
+            ממליצה בחום על רחלי האלופה!
+          </p>
+          <p>
+            <strong>היא עשתה לי סדר ואוטומציות במשרד שחסכו לי המון זמן וכאב ראש.</strong>
+          </p>
+          <p>
+            היא מוכשרת ברמות, קולטת מהר, מגדילה ראש ולא מפספסת אף פרט.
+            כיף אמיתי לעבוד איתה — היא נעימה, מקצועית ועומדת בכל יעד ובלחץ.
+          </p>
+          <p>
+            אל תחשבו פעמיים!
+          </p>
+        </blockquote>
+
+        <figcaption class="testimonial__author">
+          <span class="testimonial__avatar" aria-hidden="true">ר</span>
+          <span>
+            <span class="testimonial__name">ריקי קרמר</span>
+            <span class="testimonial__role">מנהלת המכון להכשרה והשתלמות</span>
+          </span>
+        </figcaption>
+      </figure>
+
+      <figure class="card testimonial reveal" id="t-gelbart">
+        <svg class="testimonial__quote" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M9.5 5C6 6.6 4 9.6 4 13.3V19h6.6v-6.6H7.4c0-2.2 1-3.8 3-4.9L9.5 5Zm9.3 0c-3.5 1.6-5.5 4.6-5.5 8.3V19H20v-6.6h-3.2c0-2.2 1-3.8 3-4.9L18.8 5Z"/>
+        </svg>
+
+        <blockquote class="testimonial__text">
+          <p>
             רחל בנתה לי מערכת CRM שמרכזת את כל הלידים, הלקוחות, המשימות והגבייה,
             עם אוטומציות שמלוות את הלקוח מרגע הקליטה ועד סיום הטיפול.
           </p>
@@ -568,7 +603,7 @@
           </span>
           <span>
             <span class="testimonial__name">רבקה גלברט</span>
-            <span class="testimonial__role">גלברט פיננסים -יעוץ מס</span>
+            <span class="testimonial__role">גלברט פיננסים — ייעוץ מס</span>
           </span>
         </figcaption>
       </figure>
@@ -612,26 +647,28 @@
 
         <blockquote class="testimonial__text">
           <p>
-            ועד בית, למי שמכיר, זה כאב ראש לא קטן.
+            מעולה ממש. מהיר ויעיל!
           </p>
           <p>
-            לעקוב מי חייב, כמה, ממתי ועל מה — ובמקביל לנהל ערימות של דפים
-            וסימונים שצריך לפענח כל פעם מחדש.
+            הכפתור של הפניות החדשות עובד ממש טוב, לא נתקע, וזה ממש נוח
+            שאפשר בו־זמנית לצפות בפניות קודמות.
           </p>
           <p>
-            רחל בנתה לנו מערכת פשוטה וחכמה, שמרכזת את כל המידע במקום אחד.
-            <strong>מוסיפים תשלום והמערכת מחשבת ומעדכנת את החובות לבד.</strong>
-          </p>
-          <p>
-            חוסך המון כאב ראש, עם שירות ומענה מעל ומעבר. ממליץ מאוד!
+            <strong>רחלי, התוכנה מדהימה, כיפית וקלה!</strong>
           </p>
         </blockquote>
 
+        <!-- המלצה ללא שמות: לא התבקש אישור פרסום. אם יאשרו בעתיד — להוסיף שמות/לוגו. -->
         <figcaption class="testimonial__author">
-          <span class="testimonial__avatar" aria-hidden="true">א</span>
+          <span class="testimonial__avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10 12 5 2 10l10 5 10-5Z"/>
+              <path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/>
+            </svg>
+          </span>
           <span>
-            <span class="testimonial__name">איתמר</span>
-            <span class="testimonial__role">ועד בית</span>
+            <span class="testimonial__name">מזכירות המרכז</span>
+            <span class="testimonial__role">מרכז השתלמויות</span>
           </span>
         </figcaption>
       </figure>
@@ -651,7 +688,7 @@
       <div class="contact__aside reveal">
         <h2>הגיע הזמן להוציא את העסק מהראש.</h2>
         <p class="lead">
-          אם יש לך תחושה שהעסק יכול לעבוד הרבה יותר מסודר, אבל אתה לא יודע מאיפה להתחיל —
+          אם יש לכם תחושה שהעסק יכול לעבוד הרבה יותר מסודר, אבל לא ברור מאיפה להתחיל —
           בואו נבדוק יחד מה באמת צריך.
         </p>
 
@@ -812,7 +849,7 @@
                alt="רחל ברונר — בניית מערכות ניהול לעסקים" width="618" height="120">
         </a>
         <p class="footer__blurb">
-          מערכות, דאטה ואוטומציה שעושים סדר בעסק, כדי שתוכל לעשות סדר בראש.
+          מערכות, דאטה ואוטומציה שעושים סדר בעסק, כדי שתוכלו לעשות סדר בראש.
         </p>
       </div>
 
@@ -879,7 +916,7 @@
 <!-- CTA דביק במובייל. הוואטסאפ יצא מכאן אל הבועה הצפה שמתחת,
      כדי שלא יהיו שני כפתורי וואטסאפ זה על גבי זה. -->
 <div class="sticky-cta" id="stickyCta">
-  <a class="btn btn--primary" href="#contact">בואו נעשה סדר</a>
+  <a class="btn btn--primary" href="#contact">בואו נדבר</a>
 </div>
 
 <!-- בועת וואטסאפ צפה — קיימת בכל גודל מסך ובכל מקום בדף.
