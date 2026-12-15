@@ -1,0 +1,35 @@
+/* ==========================================================================
+   עמוד הטיפים — רק מה שייחודי לו. המקשים (.keys) מ-components.css
+   ========================================================================== */
+
+.tips { max-width: 900px; }
+.tips > .lead { margin-top: var(--sp-4); }
+.tips > .btn { margin-top: var(--sp-5); }
+
+/* ---------- כל הקיצורים במבט אחד ---------- */
+.quick__title { margin-top: var(--sp-7); font-size: 1.5rem; }
+.quick { display: grid; margin-top: var(--sp-4); border-top: 1px solid var(--c-line); }
+.quick li { border-bottom: 1px solid var(--c-line); }
+.quick a { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-5); padding: 12px 0 16px; color: var(--c-ink); }
+.quick a:hover .quick__what { text-decoration: underline; text-underline-offset: 4px; }
+.quick__what { font-weight: 600; }
+.quick__keys { display: flex; align-items: center; gap: var(--sp-3); }
+.quick .keys__key { height: 38px; min-width: 40px; }
+@media (min-width: 700px) {
+  .quick a { display: grid; grid-template-columns: 250px 1fr; }
+}
+.keys__key { font-family: inherit; }
+.tip__or { font-size: var(--fs-sm); color: var(--c-ink-3); }
+
+/* ---------- טיפ ---------- */
+.tip { padding-block: var(--sp-7); border-bottom: 1px solid var(--c-line); scroll-margin-top: var(--nav-h); }
+.tip:first-child { padding-top: 0; }
+.tip__title { font-size: clamp(1.35rem, 1.1rem + 1.1vw, 1.9rem); line-height: 1.3; }
+.tip__do { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-top: var(--sp-4); font-weight: 600; color: var(--c-accent-text); }
+.tip__text { max-width: 68ch; margin-top: var(--sp-4); color: var(--c-ink-2); line-height: 1.85; }
+.tip__text > * + * { margin-top: var(--sp-3); }
+.tip__list { padding-inline-start: 1.2em; list-style: disc; }
+.tip__img { width: 100%; max-width: 560px; height: auto; object-fit: cover; border: 1px solid var(--c-line); border-radius: 8px; }
+.tip__link { font-weight: 600; color: var(--c-accent-text); text-decoration: underline; text-underline-offset: 4px; }
+.tips__end { margin-top: var(--sp-7); }
+.tips__end .btn { margin-top: var(--sp-4); }

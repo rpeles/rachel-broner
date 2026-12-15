@@ -591,6 +591,7 @@ body.is-locked .mail-fab {
 }
 .keys__key--hot { background: var(--c-accent); border-color: var(--c-accent); box-shadow: 0 4px 0 #9C151B; color: #FFFFFF; }
 
+.newsletter-bar__all { font-weight: 600; color: var(--c-accent-text); text-decoration: underline; text-underline-offset: 4px; }
 .newsletter-bar__eyebrow {
   display: block;
   margin-bottom: var(--sp-2);
