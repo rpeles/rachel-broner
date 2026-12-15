@@ -64,8 +64,8 @@
 .btn--primary:hover::after { animation: btn-shine .72s var(--ease); }
 
 @keyframes btn-breathe {
-  0%, 100% { box-shadow: 0 2px 8px rgba(0, 0, 0, .45), 0 8px 22px rgba(224, 38, 45, .20); }
-  50%      { box-shadow: 0 2px 8px rgba(0, 0, 0, .45), 0 12px 34px rgba(224, 38, 45, .38); }
+  0%, 100% { box-shadow: 0 2px 6px rgba(20, 21, 26, .10), 0 8px 20px rgba(224, 38, 45, .18); }
+  50%      { box-shadow: 0 2px 6px rgba(20, 21, 26, .10), 0 12px 30px rgba(224, 38, 45, .32); }
 }
 
 @keyframes btn-shine {
@@ -77,17 +77,15 @@
 
 /* מסגרת מודגשת יותר מקווי ההפרדה הרגילים — אחרת הכפתור נראה כבוי */
 .btn--ghost {
-  background: rgba(255, 255, 255, .07);
+  background: #FFFFFF;
   color: var(--c-ink);
-  border-color: rgba(255, 255, 255, .26);
+  border-color: rgba(20, 21, 26, .22);
   box-shadow: var(--shadow-sm);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
 }
 .btn--ghost:hover {
-  border-color: rgba(255, 255, 255, .45);
-  background: rgba(255, 255, 255, .11);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(255, 255, 255, .05);
+  border-color: rgba(20, 21, 26, .4);
+  background: #FFFFFF;
+  box-shadow: var(--shadow-md);
 }
 
 .btn--sm { padding: 10px 18px; font-size: var(--fs-xs); border-radius: 9px; }
@@ -108,20 +106,29 @@
 }
 .link-arrow { transition: color var(--dur) var(--ease); }
 .link-arrow svg { transition: transform var(--dur) var(--ease); }
-.link-arrow:hover { color: #fff; }
+.link-arrow:hover { color: var(--c-accent-dark); }
 .link-arrow:hover svg { transform: translateX(-6px); }
 
 /* ==========================================================================
    ניווט
    ========================================================================== */
 
+/* הניווט כחול־דיו, כמו הפתיח — יחד הם מסגרת אחת בראש הדף.
+   משתני הצבע מוגדרים כאן מחדש לגרסה הכהה, כמו בפוטר. */
 .nav {
+  --c-ink:         #F4F6FA;
+  --c-ink-2:       #C3C9D6;
+  --c-ink-3:       #98A0B3;
+  --c-accent-text: #FF7A7E;
+  --c-accent-dark: #FF9A9D;
+  --c-line:        rgba(255, 255, 255, .12);
+  --c-focus:       #FF7A7E;
   position: fixed;
   inset-block-start: 0;
   inset-inline: 0;
   z-index: 100;
   height: var(--nav-h);
-  background: rgba(13, 14, 18, .72);
+  background: rgba(22, 33, 62, .94);
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   border-bottom: 1px solid transparent;
@@ -129,9 +136,9 @@
               background var(--dur) var(--ease);
 }
 .nav.is-stuck {
-  background: rgba(11, 12, 16, .88);
+  background: rgba(22, 33, 62, .97);
   border-bottom-color: var(--c-line);
-  box-shadow: 0 1px 16px rgba(0, 0, 0, .5);
+  box-shadow: 0 1px 14px rgba(15, 24, 48, .25);
 }
 
 .nav__inner {
@@ -246,7 +253,7 @@
   inset-inline: 0;
   inset-block-end: 0;
   z-index: 99;
-  background: rgba(10, 11, 15, .97);
+  background: rgba(255, 255, 255, .98);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   padding: var(--sp-6) var(--gutter) var(--sp-8);
@@ -280,7 +287,7 @@ body.is-locked { overflow: hidden; }
   inset-inline: 0;
   z-index: 90;
   padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
-  background: rgba(10, 11, 15, .92);
+  background: rgba(255, 255, 255, .94);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-top: 1px solid var(--c-line);
@@ -314,8 +321,8 @@ body.is-locked { overflow: hidden; }
   border-radius: 50%;
   background: #25D366;
   color: #fff;
-  /* טבעת דקה שמפרידה את הבועה מהרקע הכהה בכל מצב גלילה */
-  border: 2px solid rgba(255, 255, 255, .16);
+  /* טבעת לבנה דקה שמפרידה את הבועה מהרקע בכל מצב גלילה */
+  border: 2px solid #FFFFFF;
   box-shadow: var(--shadow-lg);
   display: grid;
   place-items: center;
@@ -348,64 +355,27 @@ body.is-locked .wa-fab {
    כרטיסים
    ========================================================================== */
 
-/* הכרטיסים חצי-שקופים בכוונה: גלגלי השיניים נרמזים מבעדם,
-   אבל הטשטוש והכהות שומרים על הטקסט קריא לגמרי. */
+/* כרטיס לבן עם גבול דק וצל רך — כך הוא בולט גם על סקשן לבן וגם על אפור־רך. */
 .card {
   position: relative;
   padding: var(--sp-6);
-  background: rgba(22, 23, 29, .72);
+  background: var(--c-surface);
   border: 1px solid var(--c-line);
   border-radius: var(--r-lg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
   transition: border-color var(--dur) var(--ease),
               box-shadow var(--dur) var(--ease),
               background var(--dur) var(--ease),
               transform var(--dur) var(--ease);
 }
 .card--hover:hover {
-  background: rgba(28, 29, 37, .82);
-  border-color: rgba(255, 255, 255, .2);
+  background: var(--c-surface);
+  border-color: rgba(20, 21, 26, .18);
   box-shadow: var(--shadow-lg);
   transform: translateY(-3px);
 }
 .card__title { margin-bottom: var(--sp-3); }
 .card__text { color: var(--c-ink-2); font-size: var(--fs-sm); line-height: 1.88; }
-
-/* מספר סידורי */
-.card__num {
-  display: block;
-  margin-bottom: var(--sp-4);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: var(--ls-wide);
-  color: var(--c-accent-text);
-  font-variant-numeric: tabular-nums;
-}
-
-/* ==========================================================================
-   Chips
-   ========================================================================== */
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 15px;
-  background: rgba(255, 255, 255, .05);
-  border: 1px solid var(--c-line);
-  border-radius: var(--r-pill);
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  color: var(--c-ink-2);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-.chip__dot {
-  width: 6px; height: 6px; border-radius: 50%; flex: none;
-  background: var(--c-accent-text);
-  box-shadow: 0 0 8px rgba(255, 110, 115, .7);
-}
 
 /* ==========================================================================
    טופס
@@ -413,12 +383,10 @@ body.is-locked .wa-fab {
 
 .form {
   padding: clamp(24px, 4vw, 48px);
-  background: rgba(20, 21, 27, .82);
+  background: var(--c-surface);
   border: 1px solid var(--c-line);
   border-radius: var(--r-xl);
   box-shadow: var(--shadow-lg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
 
 .form__title {
@@ -444,14 +412,12 @@ body.is-locked .wa-fab {
   color: var(--c-ink-3);
 }
 
-/* שדות הכתיבה בהירים בכוונה, בניגוד לשאר הדף:
-   כתיבה על רקע כמעט־שחור מרתיעה מי שלא רגיל לממשקים כהים,
-   ואלה השדות היחידים שבהם הגולש באמת מקליד. */
+/* שדה אפור־רך עם גבול — נבדל מהכרטיס הלבן שסביבו, ומתבהר בריחוף ובמיקוד. */
 .input, .textarea {
   width: 100%;
   padding: 13px 16px;
-  background: #F3F4F7;
-  border: 1px solid #F3F4F7;
+  background: #F6F7F9;
+  border: 1px solid rgba(20, 21, 26, .16);
   border-radius: var(--r-md);
   font-size: var(--fs-body);
   color: #14151B;
@@ -460,13 +426,13 @@ body.is-locked .wa-fab {
 }
 .input::placeholder, .textarea::placeholder { color: #6C6E7A; }
 
-.input:hover, .textarea:hover { background: #FFFFFF; border-color: #FFFFFF; }
+.input:hover, .textarea:hover { background: #FFFFFF; border-color: rgba(20, 21, 26, .3); }
 
 .input:focus, .textarea:focus {
   outline: none;
   background: #FFFFFF;
   border-color: var(--c-accent);
-  box-shadow: 0 0 0 3px rgba(224, 38, 45, .3);
+  box-shadow: 0 0 0 3px rgba(224, 38, 45, .18);
 }
 
 .textarea { min-height: 130px; resize: vertical; line-height: 1.65; }
@@ -518,8 +484,8 @@ body.is-locked .wa-fab {
   cursor: pointer;
   transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
 }
-.radio { background: rgba(255, 255, 255, .03); color: var(--c-ink-2); }
-.radio:hover { border-color: var(--c-ink-3); background: rgba(255, 255, 255, .06); }
+.radio { background: #FFFFFF; color: var(--c-ink-2); border-color: var(--c-line-dark); }
+.radio:hover { border-color: var(--c-ink-3); background: #F6F7F9; }
 
 /* שבירת שורות מאוזנת — בלי זה נשארה מילה בודדת בשורה השנייה
    ("לעסק", "בדאטה", "ליווי") והקצה של הטור נראה משונן. */
@@ -536,7 +502,7 @@ body.is-locked .wa-fab {
   width: 18px;
   height: 18px;
   /* מסגרת מודגשת מקווי ההפרדה — העיגול צריך להיראות כפקד שאפשר ללחוץ */
-  border: 1.5px solid rgba(255, 255, 255, .3);
+  border: 1.5px solid rgba(20, 21, 26, .35);
   border-radius: 50%;
   transition: border-color var(--dur-fast) var(--ease);
 }
@@ -568,7 +534,7 @@ body.is-locked .wa-fab {
   line-height: 1.6;
 }
 .form__status.is-shown { display: block; }
-.form__status.is-ok    { background: rgba(31, 168, 110, .12); border: 1px solid rgba(31, 168, 110, .36); color: #5FE0A6; }
+.form__status.is-ok    { background: rgba(31, 168, 110, .10); border: 1px solid rgba(31, 168, 110, .36); color: #11744A; }
 .form__status.is-error { background: var(--c-accent-soft); border: 1px solid var(--c-accent-line); color: var(--c-accent-text); }
 .form__status a { color: inherit; text-decoration: underline; }
 
@@ -660,16 +626,14 @@ body.is-locked .wa-fab {
 /* ==========================================================================
    רצועת הניוזלטר — יושבת בין הטופס לפוטר
    רצועה, לא סקשן: אין לה --section-y ואין לה כותרת H2, כדי שלא תתחרה
-   על תשומת הלב עם "צור קשר" שמעליה. הדגש האדום הרך מפריד אותה משניהם.
+   על תשומת הלב עם "צור קשר" שמעליה. צבע הנייר מפריד אותה משניהם.
    ========================================================================== */
 
 .newsletter-bar {
   position: relative;
   padding-block: var(--sp-6);
-  /* רך יותר מ---c-accent-soft: הכפתור האדום יושב כאן ממש, והפוטר השחור
-     מתחת — גוון חזק היה מצטבר לכתם אדום אחד. */
-  background: rgba(224, 38, 45, .07);
-  border-block: 1px solid var(--c-accent-line);
+  /* צבע הנייר של הפתק שבפתיח — פס בהיר בין שני אזורים כהים */
+  background: var(--c-paper);
 }
 
 .newsletter-bar__inner {
@@ -680,7 +644,25 @@ body.is-locked .wa-fab {
   gap: var(--sp-5);
 }
 
-.newsletter-bar__text { max-width: 52ch; }
+.newsletter-bar__text { flex: 1 1 320px; max-width: 52ch; }
+
+/* שלושה מקשים — "סודות מהמקלדת" */
+.keys { display: flex; gap: 7px; flex: none; }
+.keys__key {
+  display: grid;
+  place-items: center;
+  min-width: 46px;
+  height: 46px;
+  padding-inline: 12px;
+  background: #FFFFFF;
+  border: 1px solid rgba(24, 34, 61, .2);
+  border-radius: 9px;
+  box-shadow: 0 4px 0 rgba(24, 34, 61, .2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: #18223D;
+}
+.keys__key--hot { background: var(--c-accent); border-color: var(--c-accent); box-shadow: 0 4px 0 #9C151B; color: #FFFFFF; }
 
 .newsletter-bar__eyebrow {
   display: block;
@@ -692,8 +674,8 @@ body.is-locked .wa-fab {
 }
 
 .newsletter-bar__title {
-  font-size: var(--fs-h3);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
   line-height: var(--lh-snug);
   color: var(--c-ink);
 }
@@ -720,7 +702,7 @@ body.is-locked .wa-fab {
   width: min(440px, calc(100% - 32px));
   margin: auto;
   padding: var(--sp-7) var(--sp-6) var(--sp-6);
-  background: var(--c-bg-soft);
+  background: var(--c-surface);
   border: 1px solid var(--c-accent-line);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-lg);
@@ -729,7 +711,7 @@ body.is-locked .wa-fab {
 }
 
 .promo::backdrop {
-  background: rgba(13, 13, 13, .72);
+  background: rgba(20, 21, 26, .45);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
 }
@@ -756,7 +738,7 @@ body.is-locked .wa-fab {
   cursor: pointer;
   transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
-.promo__close:hover { background: rgba(255, 255, 255, .08); color: var(--c-ink); }
+.promo__close:hover { background: rgba(20, 21, 26, .06); color: var(--c-ink); }
 
 .promo__eyebrow {
   display: block;
@@ -811,7 +793,7 @@ body.is-locked .wa-fab {
 .promo__perk-accent { stroke: var(--c-accent-text); }
 .promo__perk-dot    { fill: var(--c-accent); stroke: none; }
 /* בדף ההרשמה הנקודה על המעטפה מוקפת לבן, כדי להיפרד מהקו. כאן — בצבע הכרטיס */
-.promo__perk-dot--ring { stroke: var(--c-bg-soft); stroke-width: 1.6; }
+.promo__perk-dot--ring { stroke: var(--c-surface); stroke-width: 1.6; }
 
 .promo__cta {
   width: 100%;
@@ -837,9 +819,15 @@ body.is-locked .wa-fab {
    פוטר
    ========================================================================== */
 
-/* כל הדף כהה, ולכן הפוטר נבדל בבסיס עמוק יותר ובקו עליון —
-   הוא גם חוסם את גלגלי השיניים וסוגר את הדף על משטח יציב. */
+/* הדף בהיר והפוטר כהה — עוגן יציב שסוגר את הדף וסוגר את המסגרת שהפתיח פותח.
+   משתני הצבע מוגדרים כאן מחדש לגרסה הכהה, כך שכל מה שבתוכו
+   (קווים, טקסט שלישוני, אדום לטקסט) מקבל ניגודיות נכונה מול השחור. */
 .footer {
+  --c-line:        rgba(255, 255, 255, .10);
+  --c-line-dark:   rgba(255, 255, 255, .12);
+  --c-ink-3:       #98A0B3;   /* ~6.5:1 מול הפוטר */
+  --c-accent-text: #FF6E73;
+  --c-focus:       #FF6E73;
   position: relative;
   padding-block: var(--sp-8) var(--sp-6);
   background: var(--c-bg-dark);

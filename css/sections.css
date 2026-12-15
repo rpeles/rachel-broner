@@ -6,367 +6,572 @@
    Hero
    ========================================================================== */
 
+/* הפתיח כחול־דיו, אטום — מסתיר את גלגלי השיניים של הגוף.
+   רשת "שרטוט" דקיקה מאוד מרמזת על בנייה ומערכות, בלי להתחרות בפתק. */
 .hero {
+  --c-ink:         #F4F6FA;
+  --c-ink-2:       #C3C9D6;
+  --c-accent-text: #FF7A7E;
+  --c-line:        rgba(255, 255, 255, .12);
+  --c-focus:       #FF7A7E;
   position: relative;
-  padding-block: calc(var(--nav-h) + clamp(56px, 9vw, 110px)) clamp(56px, 8vw, 104px);
+  padding-block: calc(var(--nav-h) + clamp(36px, 4.5vw, 60px)) clamp(48px, 6vw, 76px);   /* קצר בכוונה: מגיעים מהר לפרויקטים */
   overflow: hidden;
-  text-align: center;
-  /* הגרדיאנט מגיע מהשכבה הגלובלית (body::before) — לא נצבע כאן שוב */
-  background: transparent;
+  color: var(--c-ink);
+  background:
+    linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0 / 56px 56px,
+    radial-gradient(1000px 620px at 90% 10%, rgba(224, 38, 45, .11), transparent 70%),
+    linear-gradient(180deg, var(--c-navy) 0%, var(--c-navy-deep) 100%);
+}
+/* בין הכחול לגוף הבהיר אין צורך בקו־שיער — המעבר עצמו הוא ההפרדה */
+.hero::after { display: none; }
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: clamp(40px, 6vw, 72px);
+  align-items: center;
+}
+@media (min-width: 960px) {
+  .hero__inner { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
 }
 
-/* קו ההפרדה מהסקשן הבא — הכלל המשותף נמצא ב-base.css */
-.hero::after { inset-block-end: 0; }
+.hero__text { max-width: 620px; }
 
-.hero__inner { position: relative; z-index: 1; max-width: 880px; margin-inline: auto; }
-
-.hero h1 { margin-bottom: var(--sp-3); }
-
-/* שורת התפקיד מתחת לשם */
-.hero__role {
-  margin-bottom: var(--sp-6);
-  font-size: var(--fs-h3);
-  font-weight: 600;
-  letter-spacing: var(--ls-tight);
-  color: var(--c-accent-text);
+/* הכותרת היא הקול של הדף — גדולה, צפופה, ושורה אחרי שורה */
+.hero__title {
+  font-size: clamp(2.5rem, 1.6rem + 3.8vw, 4.6rem);
+  line-height: 1.08;
+  color: #FFFFFF;
+  text-wrap: balance;
 }
 
-/* משקל 400 ולא 300: על רקע כהה גופן דק מאבד נוכחות ונראה מטושטש */
 .hero__sub {
-  max-width: 640px;
-  margin-inline: auto;
+  margin-top: var(--sp-5);
   font-size: var(--fs-lead);
-  font-weight: 400;
-  line-height: 1.8;
+  line-height: 1.75;
   color: var(--c-ink-2);
-  text-align: center;
 }
-.hero__sub p + p { margin-top: var(--sp-4); }
-.hero__sub strong { font-weight: 700; color: var(--c-ink); }
+.hero__sub p + p { margin-top: var(--sp-2); }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--sp-3);
-  margin-top: var(--sp-7);
+  margin-top: var(--sp-6);
 }
+
+/* הכפתור המשני על הכחול: שקוף עם מסגרת בהירה */
+.hero .btn--ghost,
+.nav .btn--ghost {
+  background: transparent;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, .35);
+  box-shadow: none;
+}
+.hero .btn--ghost:hover,
+.nav .btn--ghost:hover { border-color: rgba(255, 255, 255, .7); background: rgba(255, 255, 255, .06); }
 
 /* ההצעה שמתחת לכפתורים — שורה שקטה, לא עוד כפתור */
 .hero__offer {
   margin-top: var(--sp-3);
   font-size: var(--fs-sm);
   color: var(--c-ink-2);
-  text-align: center;
-}
-
-.hero__chips {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--sp-2);
-  margin-top: var(--sp-7);
-  padding-top: var(--sp-6);
-  border-top: 1px solid var(--c-line-soft);
 }
 
 @media (max-width: 520px) {
   .hero__actions .btn { width: 100%; }
 }
 
-/* ==========================================================================
-   פתרונות — שלושת המסלולים
-   ========================================================================== */
-
-/* אייקון בצ'יפ מעוגל בראש כל כרטיס */
-.service__icon {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  margin-bottom: var(--sp-4);
-  background: var(--c-accent-soft);
-  border: 1px solid var(--c-accent-line);
-  border-radius: var(--r-md);
-  color: var(--c-accent-text);
+/* ---------- הפתק ----------
+   נייר עם שורות, מוטה מעט, וכל משימה בו מסומנת בתורה כשהדף נטען.
+   זה הדבר היחיד בדף שזז מעצמו בפתיח — ולכן הוא קורה פעם אחת ונעצר. */
+.todo {
+  position: relative;
+  margin: 0;
+  justify-self: center;
+  width: min(100%, 400px);
 }
-.service__icon svg { width: 20px; height: 20px; }
 
-.tracks {
-  display: grid;
-  gap: var(--sp-4);
-  margin-top: var(--sp-7);
-}
-@media (min-width: 900px) { .tracks { grid-template-columns: repeat(3, 1fr); } }
-
-.track {
-  display: flex;
-  flex-direction: column;
-  padding-top: calc(var(--sp-6) + 4px);
-  overflow: hidden;
-}
-.track::before {
+/* הפתקים יושבים זה על זה באותו תא, ורק אחד מוצג (hidden מוחלף ב-main.js).
+   מתחתם מציץ עוד דף, כדי שיהיה ברור שזו ערימה. */
+.todo__stack { display: grid; position: relative; }
+.todo__stack::before {
   content: "";
   position: absolute;
-  inset-block-start: 0;
-  inset-inline: 0;
-  height: 4px;
-  background: var(--c-accent);
-  transform: scaleX(0);
-  transform-origin: right; /* RTL — הקו נפתח מצד ימין */
-  transition: transform var(--dur-slow) var(--ease);
+  inset: 6px 4px -4px;
+  background: #E9E4D6;
+  border-radius: 6px;
+  transform: rotate(1.5deg);
 }
-.track:hover::before { transform: scaleX(1); }
-
-/* המסלול המרכזי — מודגש */
-.track--featured {
-  background: rgba(30, 31, 40, .8);
-  border-color: var(--c-accent-line);
-  box-shadow: var(--shadow-lg), 0 0 60px rgba(224, 38, 45, .1);
+.todo__paper { grid-area: 1 / 1; }
+/* הפתק שסיים נתלש הצידה וחושף את הבא */
+.todo__paper.is-leaving { z-index: 2; animation: todo-leave .6s var(--ease) both; }
+@keyframes todo-leave {
+  to { opacity: 0; transform: translate(-46px, -70px) rotate(-13deg); }
 }
-.track--featured::before { transform: scaleX(1); }
 
-.track__badge {
+.todo__paper {
+  position: relative;
+  padding: 26px 30px 30px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 41px, rgba(24, 34, 61, .09) 41px 42px) 0 64px / 100% calc(100% - 64px) no-repeat,
+    var(--c-paper);
+  border-radius: 6px;
+  color: var(--c-ink-paper, #18223D);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .05), 0 26px 60px rgba(5, 10, 25, .45);
+  transform: rotate(-2.5deg);
+}
+/* פס הדבקה בראש הפתק */
+.todo__paper::before {
+  content: "";
   position: absolute;
-  inset-block-start: var(--sp-5);
-  inset-inline-end: var(--sp-5);
-  padding: 4px 11px;
-  background: var(--c-accent);
-  color: #fff;
-  border-radius: var(--r-pill);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  inset-block-start: -12px;
+  inset-inline-start: 50%;
+  width: 96px;
+  height: 24px;
+  translate: 50% 0;
+  background: rgba(224, 38, 45, .22);
+  transform: rotate(3deg);
 }
 
+.todo__title {
+  font-family: var(--font-hand);
+  font-size: 2.1rem;
+  line-height: 1.1;
+  color: #18223D;
+  margin-bottom: 10px;
+}
+
+.todo__list { display: grid; }
+
+.todo__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: #18223D;
+}
+
+/* תיבת הסימון — מתמלאת באדום וה-✓ מצטייר */
+.todo__box {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(24, 34, 61, .45);
+  border-radius: 5px;
+  animation: todo-box .35s var(--ease) both;
+  animation-delay: calc(.35s + var(--i) * .32s);
+}
+.todo__box::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 5px;
+  top: 1px;
+  width: 6px;
+  height: 11px;
+  border: solid #FFFFFF;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg) scale(0);
+  animation: todo-tick .3s var(--ease) both;
+  animation-delay: calc(.43s + var(--i) * .32s);
+}
+
+/* הטקסט נמחק בקו — כמו שמוחקים ביד משימה שנעשתה */
+.todo__text {
+  position: relative;
+  white-space: nowrap;      /* קו המחיקה נראה נכון רק על שורה אחת */
+  transition: color .3s;
+  animation: todo-done .4s var(--ease) both;
+  animation-delay: calc(.43s + var(--i) * .32s);
+}
+.todo__text::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 52%;
+  height: 2px;
+  background: rgba(24, 34, 61, .55);
+  transform: scaleX(0);
+  transform-origin: right;
+  animation: todo-strike .4s var(--ease) both;
+  animation-delay: calc(.43s + var(--i) * .32s);
+}
+
+/* "קרה לבד" — תגית קטנה שמופיעה בסוף השורה */
+.todo__auto {
+  margin-inline-start: auto;
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+  background: rgba(224, 38, 45, .1);
+  color: #B81D24;
+  font-size: .75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  animation: todo-auto .35s var(--ease) both;
+  animation-delay: calc(.53s + var(--i) * .32s);
+}
+
+@keyframes todo-box    { from { background: transparent; } to { background: var(--c-accent); border-color: var(--c-accent); } }
+@keyframes todo-tick   { from { transform: rotate(45deg) scale(0); } to { transform: rotate(45deg) scale(1); } }
+@keyframes todo-strike { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes todo-done   { from { color: #18223D; } to { color: #6A7287; } }
+@keyframes todo-auto   { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+
+/* ההערה בכתב יד מתחת לפתק, בצד השמאלי, והחץ עולה ממנה אל הפתק */
+.todo__hint {
+  position: absolute;
+  top: calc(100% + 4px);
+  inset-inline-end: 18px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  color: #FF9A9D;
+}
+.todo__arrow { width: 44px; height: auto; flex: none; }
+.todo__note {
+  margin-bottom: -6px;
+  font-family: var(--font-hand);
+  font-size: 1.8rem;
+  line-height: 1;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+}
+/* בטלפון הפתק מספיק לבד */
+@media (max-width: 959px) {
+  .todo__hint { display: none; }
+}
+
+@media (max-width: 959px) {
+  .todo { width: min(100%, 380px); }
+  .todo__paper { transform: rotate(-1.5deg); }
+}
+@media (max-width: 400px) {
+  .todo__paper { padding-inline: 20px; }
+  .todo__item { gap: 9px; font-size: .94rem; }
+}
+
+/* מי שביקש פחות תנועה רואה את הפתק כבר מסומן */
+@media (prefers-reduced-motion: reduce) {
+  .todo__box, .todo__box::after, .todo__text, .todo__text::after, .todo__auto {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+  }
+}
+/* הזוג של הבלוק שמעליו — הבקשה שהגיעה מהכפתור בפוטר */
+.no-motion .todo__box, .no-motion .todo__box::after, .no-motion .todo__text,
+.no-motion .todo__text::after, .no-motion .todo__auto {
+  animation-duration: .01ms !important;
+  animation-delay: 0s !important;
+}
+
+/* ==========================================================================
+   פתרונות — המסלול המרכזי בפאנל רחב, ושני מסלולים שקטים מתחתיו
+   ========================================================================== */
+
+.track-main {
+  --c-focus: #FF7A7E;
+  position: relative;
+  display: grid;
+  gap: var(--sp-6);
+  align-items: center;
+  margin-top: var(--sp-7);
+  padding: clamp(40px, 5vw, 64px) clamp(24px, 4.5vw, 60px);
+  background:
+    linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(200deg, var(--c-navy) 0%, var(--c-navy-deep) 100%);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-lg);
+  color: #C3C9D6;
+}
+@media (min-width: 900px) {
+  .track-main { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: var(--sp-7); }
+}
+
+/* אותו פס הדבקה של הפתק שבפתיח, הפעם כתווית */
+.track-main__tape {
+  position: absolute;
+  inset-block-start: -15px;
+  inset-inline-start: clamp(24px, 4.5vw, 60px);
+  padding: 4px 18px;
+  background: #F6C9CB;
+  color: #8E1218;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  transform: rotate(-2deg);
+}
+
+.track-main__title {
+  font-size: clamp(1.9rem, 1.4rem + 1.9vw, 2.9rem);
+  line-height: 1.15;
+  color: #FFFFFF;
+}
+.track-main__for {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-lead);
+  font-weight: 600;
+  color: #FF9A9D;
+}
+.track-main__text p:not([class]) { margin-top: var(--sp-4); line-height: 1.8; }
+.track-main__text .btn { margin-top: var(--sp-6); }
+
+/* ---------- מערכות שמסתנכרנות ---------- */
+.sync { width: 100%; max-width: 520px; margin-inline: auto; overflow: visible; }
+.sync__gear {
+  fill: #E4E9F3;
+  /* מסתובב סביב 0,0 של הגלגל עצמו. לא fill-box: בגלגל עם 9 שיניים מרכז
+     התיבה אינו מרכז הגלגל, והוא היה מתנדנד ויוצא מהשילוב. */
+  transform-origin: 0 0;
+  animation: gear-spin var(--spin, 48s) linear infinite;
+}
+.sync__gear--rev  { animation-direction: reverse; }
+.sync__gear--main { fill: var(--c-accent); }
+.sync__face       { fill: #FFFFFF; }
+.sync__face--main { fill: #C21D24; }
+.sync__name {
+  text-anchor: middle;
+  font-family: var(--font-display);
+  font-size: 22px;
+  fill: #18223D;
+}
+.sync__name--main { font-size: 28px; fill: #FFFFFF; }
+
+@keyframes gear-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sync__gear { animation: none; } }
+.no-motion .sync__gear { animation: none; }
+
+/* ---------- שני המסלולים הנוספים ---------- */
+.tracks { display: grid; gap: var(--sp-5); margin-top: var(--sp-5); }
+@media (min-width: 760px) { .tracks { grid-template-columns: repeat(2, 1fr); } }
+
+.track { display: flex; flex-direction: column; box-shadow: none; }
+.track__title { font-size: clamp(1.35rem, 1.2rem + .6vw, 1.65rem); }
 .track__for {
-  margin-top: 6px;
-  font-size: var(--fs-xs);
+  margin-block: var(--sp-1) var(--sp-3);
   font-weight: 600;
   color: var(--c-accent-text);
 }
-
-.track__cta { margin-top: auto; padding-top: var(--sp-6); }
+.track__cta { margin-top: auto; padding-top: var(--sp-5); }
 
 /* ==========================================================================
-   פרויקטים
+   פרויקטים — "במות"
+   לכל פרויקט צבע של המערכת שלו, מסך גדול, והתראות שקופצות ממנו.
    ========================================================================== */
 
-/* שלושה פרויקטים בשורה. הצילום קטן מכדי לקרוא בו —
-   לכן לחיצה עליו פותחת אותו בגודל מלא (ראו .lightbox). */
-.projects { display: grid; gap: var(--sp-4); margin-top: var(--sp-7); }
-@media (min-width: 700px)  { .projects { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1000px) { .projects { grid-template-columns: repeat(3, 1fr); } }
+.stages { display: grid; gap: clamp(24px, 3vw, 36px); margin-top: var(--sp-7); }
 
-.project { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
-
-.project__media {
-  position: relative;
-  aspect-ratio: 2 / 1;   /* היחס הטבעי של הצילום — בלי חיתוך */
-  background: var(--c-bg-soft);
-  border-bottom: 1px solid var(--c-line);
+.stage {
+  --stage-a: var(--c-navy);
+  --stage-b: var(--c-navy-deep);
+  --stage-ink: #18223D;         /* הטקסט על הכפתור הלבן */
+  --c-focus: #FFFFFF;
+  display: grid;
+  gap: var(--sp-6);
+  align-items: center;
+  padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 52px);
+  background: linear-gradient(215deg, var(--stage-a), var(--stage-b));
+  border-radius: var(--r-xl);
+  color: rgba(255, 255, 255, .86);
   overflow: hidden;
 }
-/* הצילומים בהירים מול כרטיס כהה — מרככים אותם מעט,
-   ומחזירים לצבע מלא כשעוברים עם העכבר. */
-.project__media img {
-  opacity: .95;
-  transition: opacity var(--dur) var(--ease), transform var(--dur-slow) var(--ease);
-}
-.project:hover .project__media img { opacity: 1; transform: scale(1.03); }
-.project__media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+/* הצבעים נלקחו מהמערכות עצמן, והוכהו כדי שטקסט לבן ייקרא היטב */
+.stage--crm  { --stage-a: #24508F; --stage-b: #142C57; --stage-ink: #142C57; }
+.stage--mail { --stage-a: #6D4BC4; --stage-b: #3B2585; --stage-ink: #3B2585; }
+.stage--vaad { --stage-a: #17805F; --stage-b: #0A4837; --stage-ink: #0A4837; }
 
-/* מדיה שניתן ללחוץ עליה כדי להגדיל */
-button.project__media {
+@media (min-width: 960px) {
+  .stage { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 64px); }
+  /* הבמה האמצעית הפוכה, כדי שהעין תנוע מצד לצד */
+  .stage:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+  .stage:nth-child(even) .stage__show { order: 2; }
+}
+
+/* ---------- המסך ---------- */
+.stage__show { position: relative; perspective: 1400px; }
+
+.stage__screen {
+  --tilt: -9deg;
   display: block;
   width: 100%;
   padding: 0;
-  border: 0;
-  border-bottom: 1px solid var(--c-line);
+  border: 7px solid #0B1122;
+  border-radius: 14px;
+  background: #0B1122;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .38);
+  overflow: hidden;
   cursor: zoom-in;
-  font: inherit;
+  transition: transform .5s var(--ease);
 }
-.project__zoom-hint {
-  position: absolute;
-  inset-block-end: 10px;
-  inset-inline-start: 10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  background: var(--c-accent);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, .55);
-  color: #fff;
-  border-radius: var(--r-pill);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  /* מוצגת תמיד ולא רק בריחוף — אחרת גולשים לא יודעים שאפשר ללחוץ */
-  opacity: 1;
-  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
-}
-.project__zoom-hint svg { width: 14px; height: 14px; }
-button.project__media:hover .project__zoom-hint,
-button.project__media:focus-visible .project__zoom-hint {
-  transform: translateY(-2px) scale(1.04);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, .6), 0 0 20px rgba(224, 38, 45, .5);
+.stage__screen img { width: 100%; height: auto; border-radius: 6px; }
+
+/* המסך נוטה אל הטקסט, ומתיישר כשמתקרבים אליו עם העכבר או המקלדת */
+@media (min-width: 960px) {
+  .stage__screen { transform: rotateY(var(--tilt)) rotateX(2deg); }
+  .stage:nth-child(even) .stage__screen { --tilt: 9deg; }
+  .stage__screen:hover, .stage__screen:focus-visible { transform: none; }
 }
 
-.project__body { padding: var(--sp-5); flex: 1; }
-.project__type {
-  display: inline-block;
-  margin-bottom: var(--sp-3);
-  padding: 4px 11px;
-  background: var(--c-accent-soft);
-  border: 1px solid var(--c-accent-line);
-  border-radius: var(--r-pill);
-  font-size: 0.6875rem;
+/* ---------- ההתראות ----------
+   "קרה לבד": אותו סימון אדום של הפתק שבפתיח. קופצות פעם אחת, בזו אחר זו,
+   כשהבמה נכנסת למסך (is-visible מגיע מ-main.js). */
+.stage__pops { position: absolute; inset: 0; pointer-events: none; }
+.stage__pop {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  background: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .28);
+  color: #18223D;
+  font-size: var(--fs-sm);
   font-weight: 600;
-  color: var(--c-accent-text);
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
 }
-/* תווית וטקסט באותה שורה — כרטיס צר, חוסך 3 שורות */
-.project__rows { margin-top: var(--sp-4); display: grid; gap: var(--sp-3); }
-.project__rows > div { font-size: var(--fs-sm); line-height: 1.8; }
-.project__quote-link { margin-top: var(--sp-4); font-size: var(--fs-sm); }
-.project__row-label {
-  display: inline;
-  margin-inline-end: 6px;
-  font-weight: 700;
-  color: var(--c-ink);
+.stage__pop::before {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: var(--c-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 10.5 3.4 3.4L15 7' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100%;
 }
-.project__row-text { display: inline; color: var(--c-ink-2); }
+.stage__pop:nth-child(1) { top: -16px;    inset-inline-start: 7%; }
+.stage__pop:nth-child(2) { top: 44%;      inset-inline-end: -14px; }
+.stage__pop:nth-child(3) { bottom: -16px; inset-inline-start: 16%; }
+
+.stage.is-visible .stage__pop {
+  animation: stage-pop .5s cubic-bezier(.3, 1.5, .5, 1) both;
+  animation-delay: calc(.6s + var(--i) * .65s);
+}
+@keyframes stage-pop {
+  from { opacity: 0; transform: translateY(14px) scale(.85); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage__pop { opacity: 1; }
+  .stage.is-visible .stage__pop { animation: none; }
+}
+.no-motion .stage__pop { opacity: 1; }
+.no-motion .stage.is-visible .stage__pop { animation: none; }
+
+/* בטלפון שתי התראות מספיקות, אחרת הן מכסות את המסך */
+@media (max-width: 620px) {
+  .stage__pop { padding: 7px 11px; font-size: var(--fs-xs); }
+  .stage__pop::before { width: 16px; height: 16px; }
+  .stage__pop:nth-child(1) { inset-inline-start: -6px; }
+  .stage__pop:nth-child(2) { display: none; }
+  .stage__pop:nth-child(3) { inset-inline: auto -6px; }
+}
+
+/* ---------- הטקסט ----------
+   מעל הצל של המסך, אחרת בטלפון הצל מאפיר את הכותרת */
+.stage__text { position: relative; z-index: 1; }
+.stage__title {
+  font-size: clamp(1.6rem, 1.25rem + 1.3vw, 2.2rem);
+  line-height: 1.18;
+  color: #FFFFFF;
+}
+.stage__type { margin-top: var(--sp-1); font-size: var(--fs-sm); color: rgba(255, 255, 255, .82); }
+.stage__result { margin-top: var(--sp-4); color: #FFFFFF; line-height: 1.75; }
+
+.stage__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-5);
+  margin-top: var(--sp-5);
+}
+.stage__try { background: #FFFFFF; color: var(--stage-ink); font-weight: 700; }
+.stage__try:hover { box-shadow: 0 10px 24px rgba(0, 0, 0, .25); }
+.stage__quote {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: #FFFFFF;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.stage__more { margin-top: var(--sp-5); border-top: 1px solid rgba(255, 255, 255, .22); font-size: var(--fs-sm); }
+.stage__more summary { padding-top: var(--sp-4); font-weight: 600; color: #FFFFFF; cursor: pointer; }
+.stage__more p { margin-top: var(--sp-3); line-height: 1.75; }
+.stage__more b { color: #FFFFFF; }
 
 /* ==========================================================================
-   המלצות
+   המלצות — הראשונה גדולה, והשאר בשני טורים
    ========================================================================== */
 
-/* במסך צר הכרטיסים נערמים בטור אחד, ברוחב מוגבל וממורכז. */
-.testimonials { display: grid; gap: var(--sp-4); margin-top: var(--sp-7); }
-.testimonial   { max-width: 820px; margin-inline: auto; }
-
-/* טווח ביניים — שני טורים. במספר אי־זוגי של המלצות האחרונה נשארת לבד
-   בשורה, ולכן היא נפרסת על שני הטורים וממורכזת במקום להיראות יתומה בצד. */
-@media (min-width: 760px) {
-  .testimonials--grid { grid-template-columns: repeat(2, 1fr); }
-  .testimonials--grid .testimonial { max-width: none; margin-inline: 0; }
-
-  .testimonials--grid .testimonial:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    max-width: 820px;
-    margin-inline: auto;
-  }
-}
-
-/* מסך רחב — שלוש המלצות בשורה אחת. הכרטיס צר יותר, ולכן הריפוד,
-   הציטוט והטיפוגרפיה מתהדקים כדי שהטקסט ינשום. */
-@media (min-width: 1080px) {
-  .testimonials--grid { grid-template-columns: repeat(3, 1fr); }
-  /* בדיוק ארבע המלצות: 2×2 במקום שורה של שלוש ועוד אחת לבד */
-  .testimonials--grid:has(> .testimonial:nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
-
-  /* בדיוק חמש המלצות: שלוש בשורה, ומתחתן שתיים ממורכזות (רשת של 6, כל כרטיס על 2) */
-  .testimonials--grid:has(> .testimonial:nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr); }
-  .testimonials--grid:has(> .testimonial:nth-child(5):last-child) > .testimonial { grid-column: span 2; }
-  .testimonials--grid:has(> .testimonial:nth-child(5):last-child) > .testimonial:nth-child(4) { grid-column: 2 / span 2; }
-
-  .testimonials--grid .testimonial:last-child:nth-child(odd) {
-    grid-column: auto;
-    max-width: none;
-    margin-inline: 0;
-  }
-
-  .testimonials--grid .testimonial { padding: clamp(24px, 2.4vw, 32px); }
-
-  .testimonials--grid .testimonial__quote {
-    width: 26px;
-    height: 26px;
-    margin-bottom: var(--sp-4);
-  }
-
-  .testimonials--grid .testimonial__text {
-    font-size: var(--fs-body);
-    line-height: 1.8;
-  }
-
-  .testimonials--grid .testimonial__author {
-    gap: var(--sp-3);
-    margin-top: var(--sp-5);
-    padding-top: var(--sp-4);
-  }
-}
+.testimonials { display: grid; gap: var(--sp-5); margin-top: var(--sp-7); }
 
 .testimonial {
   display: flex;
   flex-direction: column;
-  padding: clamp(28px, 3.6vw, 48px);
-  margin-block: 0;                 /* figure — איפוס ברירת המחדל של הדפדפן */
-  box-shadow: var(--shadow-md);
+  padding: clamp(24px, 3vw, 36px);
+  margin: 0;                       /* figure — איפוס ברירת המחדל של הדפדפן */
+  box-shadow: none;
+  scroll-margin-top: calc(var(--nav-h) + 24px);
 }
 
-/* גרשיים דקורטיביים — רומזים על ציטוט בלי לצעוק */
-.testimonial__quote {
-  width: 32px;
-  height: 32px;
-  margin-bottom: var(--sp-5);
-  color: var(--c-accent-text);
-  opacity: .45;
-  flex: none;
+@media (min-width: 760px) {
+  .testimonials { grid-template-columns: repeat(2, 1fr); }
+  .testimonial:first-child { grid-column: 1 / -1; }
+  /* אחת שנשארה לבד בשורה האחרונה נמתחת לרוחב */
+  .testimonial:last-child:nth-child(even) { grid-column: 1 / -1; }
 }
 
 .testimonial__text {
   margin: 0;                       /* blockquote */
-  flex: 1;                         /* דוחף את החתימה לתחתית — כרטיסים בגובה אחיד */
-  font-size: var(--fs-lead);
-  font-weight: 400;
-  line-height: 1.9;
+  flex: 1;                         /* דוחף את החתימה לתחתית */
+  line-height: 1.8;
   color: var(--c-ink-2);
 }
-.testimonial__text p + p { margin-top: var(--sp-4); }
-.testimonial__text strong { font-weight: 600; color: var(--c-ink); }
+.testimonial__text p + p { margin-top: var(--sp-3); }
+
+/* המשפט החשוב — מסומן במרקר, כמו על דף מודפס */
+.testimonial__text strong {
+  font-weight: 600;
+  color: var(--c-ink);
+  background: linear-gradient(transparent 58%, rgba(224, 38, 45, .17) 58% 94%, transparent 94%);
+  -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
+}
 
 .testimonial__author {
   display: flex;
   align-items: center;
   gap: var(--sp-4);
-  margin-top: var(--sp-6);
-  padding-top: var(--sp-5);
-  border-top: 1px solid var(--c-line);
+  margin-top: var(--sp-5);
 }
 
-/* ראשי תיבות במקום תצלום — אין תמונות של ממליצים */
-.testimonial__avatar {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  flex: none;
-  background: var(--c-accent-soft);
-  border: 1px solid var(--c-accent-line);
-  border-radius: 50%;
-  color: var(--c-accent-text);
-  font-size: var(--fs-h4);
-  font-weight: 700;
-  line-height: 1;
-}
+/* הלוגו של העסק הממליץ, חתוך לעיגול */
+.testimonial__avatar { flex: none; width: 60px; height: 60px; overflow: hidden; border: 1px solid var(--c-line); border-radius: 50%; }
+.testimonial__avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-/* כשיש לוגו של העסק הממליץ — הוא מחליף את ראשי התיבות.
-   הלוגו נחתך לעיגול, בלי המסגרת הוורודה שמתאימה רק לאות. */
-.testimonial__avatar--logo {
-  width: 52px;
-  height: 52px;
-  padding: 0;
-  overflow: hidden;
-  background: none;
-  border-color: rgba(13, 13, 13, .10);
-}
-.testimonial__avatar--logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-}
+.testimonial__name { display: block; font-weight: 700; color: var(--c-ink); line-height: 1.4; }
+.testimonial__role { display: block; font-size: var(--fs-sm); color: var(--c-ink-3); line-height: 1.5; }
 
-.testimonial__name { display: block; font-size: var(--fs-sm); font-weight: 700; color: var(--c-ink); }
-.testimonial__role { display: block; margin-top: 2px; font-size: var(--fs-xs); color: var(--c-ink-3); line-height: 1.5; }
+/* ההמלצה הראשונה: החתימה בצד, והמשפט המסומן בגודל של כותרת */
+.testimonial:first-child { padding: clamp(28px, 4.5vw, 56px); box-shadow: var(--shadow-md); }
+.testimonial:first-child .testimonial__text strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.05rem);
+  font-weight: 400;
+  line-height: 1.45;
+}
+@media (min-width: 860px) {
+  .testimonial:first-child { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--sp-7); align-items: center; }
+  .testimonial:first-child .testimonial__author { order: -1; flex-direction: column; margin: 0; text-align: center; }
+  .testimonial:first-child .testimonial__avatar { width: 112px; height: 112px; }
+}
 
 /* ==========================================================================
    עליי
@@ -380,7 +585,9 @@ button.project__media:focus-visible .project__zoom-hint {
 
 .about__text { max-width: 720px; }
 
-.about__text p + p { margin-top: var(--sp-5); }
+.about__body { margin-top: var(--sp-5); }
+.about__text p + p { margin-top: var(--sp-4); }
+.about__body p:first-child { color: var(--c-ink); }
 /* גדול מטקסט הגוף הרגיל אך קטן מ-lead: זה הטקסט האישי של הדף
    ומגיע לו קצת יותר נוכחות, בלי להפוך לכותרת. */
 .about__text p {
@@ -390,11 +597,15 @@ button.project__media:focus-visible .project__zoom-hint {
 }
 .about__signature {
   margin-top: var(--sp-6);
-  padding-top: var(--sp-5);
-  border-top: 1px solid var(--c-line);
-  font-size: var(--fs-sm);
 }
-.about__signature b { display: block; font-size: var(--fs-h4); color: var(--c-ink); }
+/* חתימה בכתב יד — אותו כתב של הפתק שבפתיח */
+.about__signature b {
+  display: block;
+  font-family: var(--font-hand);
+  font-size: 2.9rem;
+  line-height: 1;
+  color: var(--c-ink);
+}
 .about__signature span { color: var(--c-ink-3); }
 
 /* ==========================================================================
@@ -402,7 +613,17 @@ button.project__media:focus-visible .project__zoom-hint {
    התזמונים והמיקומים נבנים ב-main.js; כאן רק המראה.
    ========================================================================== */
 
-.flow { display: flex; justify-content: center; }
+/* על דף לבן עם כותרת, כדי שיהיה ברור שאלה השלבים של העבודה איתי */
+.flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--sp-6) var(--sp-5);
+  background: var(--c-surface);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-md);
+}
+.flow__title { margin-bottom: var(--sp-4); text-align: center; }
 
 .flow__stage {
   position: relative;
@@ -428,8 +649,21 @@ button.project__media:focus-visible .project__zoom-hint {
 
 /* הסמן. offset-anchor מצמיד את קצה החץ למסלול במקום את מרכז הריבוע שלו,
    כך שהוא באמת נוגע בתחנות ובסוף נוחת על מרכז המטרה. */
-.flow__cursor { position: absolute; left: 0; top: 0; z-index: 4; }
-.flow__cur { width: 25px; height: 29px; filter: drop-shadow(0 3px 7px rgba(0, 0, 0, .75)); }
+/* המסלול של הסמן נמדד בפיקסלים ולא מתכווץ עם ה-SVG. לכן הוא יושב בשכבה
+   בגודל המקורי (360×520), ו-main.js מקטין את כולה לפי רוחב הבמה. */
+.flow__scale {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  width: 360px;
+  height: 520px;
+  transform: scale(var(--flow-k, 1));
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.flow__cursor { position: absolute; left: 0; top: 0; }
+.flow__cur { width: 25px; height: 29px; filter: drop-shadow(0 3px 6px rgba(20, 21, 26, .35)); }
 
 /* ---------- תחנה: מסגרת גלגל שיניים + כיתוב ----------
    הגלגל יושב בדיוק על נקודת המסלול, והכיתוב תלוי ממנו פנימה
@@ -441,14 +675,14 @@ button.project__media:focus-visible .project__zoom-hint {
   transform: translate(-50%, -50%);
 }
 .flow__gear { width: 38px; height: 38px; display: block; transform-origin: 50% 50%; }
-.flow__gear .ring { fill: rgba(255, 255, 255, .03); stroke: rgba(255, 255, 255, .22); stroke-width: 4; }
-.flow__gear .hub  { fill: rgba(255, 255, 255, .22); }
+.flow__gear .ring { fill: rgba(20, 21, 26, .03); stroke: rgba(20, 21, 26, .25); stroke-width: 4; }
+.flow__gear .hub  { fill: rgba(20, 21, 26, .25); }
 .flow__lbl {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   white-space: nowrap;
-  font-size: var(--fs-xs);
+  font-size: var(--fs-body);
   font-weight: 600;
   color: var(--c-ink-3);
 }
@@ -476,7 +710,7 @@ button.project__media:focus-visible .project__zoom-hint {
   opacity: 0;
 }
 .flow__fin b { font-size: var(--fs-h4); font-weight: 800; color: var(--c-ink); letter-spacing: -.01em; }
-.flow__sub { font-size: var(--fs-xs); color: var(--c-ink-3); }
+.flow__sub { font-size: var(--fs-sm); color: var(--c-ink-3); }
 
 /* מי שביקש פחות תנועה מקבל את התמונה הסופית מיד, בלי מסע */
 @media (prefers-reduced-motion: reduce) {
@@ -506,47 +740,28 @@ button.project__media:focus-visible .project__zoom-hint {
 .contact__aside { position: sticky; top: calc(var(--nav-h) + 32px); }
 @media (max-width: 959px) { .contact__aside { position: static; } }
 
-.contact__direct { margin-top: var(--sp-6); display: grid; gap: var(--sp-3); }
-/* טלפון ומייל זה לצד זה במקום זה מתחת לזה — חוסך גובה במובייל.
-   וואטסאפ הוא השלישי ולכן נשאר לבדו בשורה — נמתח על שתי העמודות
-   כדי שלא ייווצר חצי כרטיס ריק לצידו. */
-@media (min-width: 480px) and (max-width: 959px) {
-  .contact__direct { grid-template-columns: repeat(2, 1fr); }
-  .contact__direct > :last-child { grid-column: 1 / -1; }
+.contact__direct { display: grid; gap: var(--sp-4); justify-items: start; margin-top: var(--sp-6); }
+
+/* הטלפון הוא הדרך הראשית ליצור קשר — לכן הוא בגודל של כותרת */
+.contact__phone {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 1.6rem + 2vw, 3rem);
+  line-height: 1.1;
+  color: #FFFFFF;
 }
+.contact__phone span { display: inline-block; }
+.contact__phone:hover { color: var(--c-accent-text); }
+
 .contact__link {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: var(--sp-3);
-  padding: 14px 18px;
-  background: rgba(255, 255, 255, .04);
-  border: 1px solid var(--c-line);
-  border-radius: var(--r-md);
-  font-size: var(--fs-sm);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease),
-              transform var(--dur-fast) var(--ease);
+  min-height: 44px;             /* שטח מגע */
+  font-size: var(--fs-body);
+  color: var(--c-ink);
 }
-.contact__link:hover {
-  border-color: var(--c-accent-line);
-  background: rgba(255, 255, 255, .07);
-  transform: translateX(-2px);
-}
-.contact__link svg { width: 18px; height: 18px; color: var(--c-accent-text); flex: none; }
-
-/* הטקסט נמתח על כל רוחב הכרטיס ומיושר לשמאל, כך שאין חלל ריק באמצע
-   והתווית והערך מתחילים מאותו קצה. האייקון נשאר מעוגן בימין. */
-.contact__link > span { flex: 1; min-width: 0; }
-.contact__link b { display: block; font-weight: 600; text-align: left; }
-/* מספר הטלפון והמייל הם המידע שמחפשים כאן — לכן הם בהירים כמו הטקסט המשני */
-.contact__link span {
-  direction: ltr;
-  display: block;
-  font-size: var(--fs-sm);
-  color: var(--c-ink-2);
-  text-align: left;
-}
+.contact__link svg { width: 22px; height: 22px; flex: none; color: var(--c-accent-text); }
+.contact__link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .form-row { display: grid; gap: var(--sp-4); }
 @media (min-width: 560px) { .form-row { grid-template-columns: repeat(2, 1fr); } }
@@ -597,7 +812,7 @@ button.project__media:focus-visible .project__zoom-hint {
 .doc__contact {
   margin-top: var(--sp-5);
   padding: var(--sp-5);
-  background: rgba(255, 255, 255, .04);
+  background: var(--c-accent-soft);
   border: 1px solid var(--c-accent-line);
   border-radius: var(--r-md);
 }

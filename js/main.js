@@ -177,6 +177,46 @@
   onScroll();
 
   /* ======================================================================
+     הפתק המתחלף שבפתיח — משרד, עסק, מוסד, וחוזר חלילה.
+     הפתקים עצמם כתובים ב-index.html; כאן רק ההחלפה. הסימון של המשימות הוא
+     אנימציית CSS שמתחילה מחדש בכל פעם שפתק יוצא מ-hidden.
+     ====================================================================== */
+  (function rotateNotes() {
+    var todo = $('#todo');
+    if (!todo) return;
+    var notes = $$('.todo__paper', todo);
+    if (notes.length < 2) return;
+
+    var EVERY = 5000;   // כל כמה זמן הפתק מתחלף (באלפיות שנייה). הסימון עצמו לוקח כ-2 שניות
+    var LEAVE = 600;    // משך התלישה — תואם ל-todo-leave ב-sections.css
+    var at = 0;
+    var hover = false;
+
+    todo.addEventListener('mouseenter', function () { hover = true; });
+    todo.addEventListener('mouseleave', function () { hover = false; });
+
+    // בודקים בכל פעם מחדש: אפשר לעצור תנועה מהפוטר גם באמצע הביקור
+    function shouldWait() {
+      var r = todo.getBoundingClientRect();
+      return hover || document.hidden || r.bottom < 0 || r.top > window.innerHeight ||
+             document.documentElement.classList.contains('no-motion') ||
+             window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    setInterval(function () {
+      if (shouldWait()) return;
+      var old = notes[at];
+      at = (at + 1) % notes.length;
+      notes[at].hidden = false;
+      old.classList.add('is-leaving');
+      setTimeout(function () {
+        old.hidden = true;
+        old.classList.remove('is-leaving');
+      }, LEAVE);
+    }, EVERY);
+  })();
+
+  /* ======================================================================
      מסע העבודה — הסמן נוסע במסלול מתפתל בין תחנות של גלגלי שיניים.
 
      שני דברים חייבים להיות מדויקים כדי שהתחנה תיצבע בדיוק כשהסמן מגיע:
@@ -198,6 +238,12 @@
 
     var VB_W = 360, VB_H = 520;
     var len = path.getTotalLength();
+
+    // הסמן נשאר על המסלול בכל רוחב — ראו .flow__scale ב-sections.css
+    function fitCursor() { stage.style.setProperty('--flow-k', stage.offsetWidth / VB_W); }
+    fitCursor();
+    window.addEventListener('resize', fitCursor);
+
     var css = '';
 
     // צורת גלגל השיניים של התחנה — 9 שיניים, טבעת חלולה עם טבור
@@ -224,13 +270,14 @@
 
       css += '@keyframes flow-spin-' + i + '{0%,' + at.toFixed(2) + '%{transform:rotate(0deg)}' +
              '100%{transform:rotate(' + (turns * 360) + 'deg)}}';
-      css += '@keyframes flow-ring-' + i + '{0%,' + pre + '%{stroke:rgba(255,255,255,.22);fill:rgba(255,255,255,.03)}' +
-             at.toFixed(2) + '%{stroke:#FF6E73;fill:rgba(224,38,45,.30)}' +
-             (at + 3).toFixed(2) + '%,100%{stroke:#E0262D;fill:rgba(224,38,45,.20)}}';
-      css += '@keyframes flow-hub-' + i + '{0%,' + pre + '%{fill:rgba(255,255,255,.22)}' +
-             at.toFixed(2) + '%,100%{fill:#FF6E73}}';
-      css += '@keyframes flow-lbl-' + i + '{0%,' + pre + '%{color:#8E909B}' +
-             at.toFixed(2) + '%,100%{color:#F4F5F7}}';
+      // הצבעים תואמים לערכה הבהירה (tokens.css): אפור לפני שהסמן הגיע, אדום ושחור אחרי
+      css += '@keyframes flow-ring-' + i + '{0%,' + pre + '%{stroke:rgba(20,21,26,.25);fill:rgba(20,21,26,.03)}' +
+             at.toFixed(2) + '%{stroke:#F04A50;fill:rgba(224,38,45,.25)}' +
+             (at + 3).toFixed(2) + '%,100%{stroke:#E0262D;fill:rgba(224,38,45,.14)}}';
+      css += '@keyframes flow-hub-' + i + '{0%,' + pre + '%{fill:rgba(20,21,26,.25)}' +
+             at.toFixed(2) + '%,100%{fill:#E0262D}}';
+      css += '@keyframes flow-lbl-' + i + '{0%,' + pre + '%{color:#6B6E79}' +
+             at.toFixed(2) + '%,100%{color:#14151A}}';
 
       var ease = 'cubic-bezier(.22,.61,.36,1)';
       el.querySelector('.flow__gear').style.animation = 'flow-spin-' + i + ' ' + DUR + 's linear infinite';

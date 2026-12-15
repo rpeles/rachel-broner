@@ -35,73 +35,6 @@ body::before {
   pointer-events: none;
 }
 
-/* ==========================================================================
-   גלגלי שיניים ברקע
-   מנגנון שמסתובב בשקט מאחורי התוכן — הרחבה של גלגל השיניים שבלוגו.
-   השכבה מקובעת למסך ויושבת מעל הגרדיאנט (z-index -1) ומתחת לכל התוכן.
-   ========================================================================== */
-
-.gears {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  /* רשת תוכניות עדינה — נותנת לשחור מרקם במקום שטח ריק */
-  background-image:
-    linear-gradient(var(--gear-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--gear-grid) 1px, transparent 1px);
-  background-size: 68px 68px;
-  /* הרשת דוהה לקצוות כדי שלא תיראה כמו טבלה */
-  -webkit-mask-image: radial-gradient(120% 95% at 50% 30%, #000 25%, transparent 82%);
-          mask-image: radial-gradient(120% 95% at 50% 30%, #000 25%, transparent 82%);
-}
-
-/* הצללה רכה במרכז: הטקסט תמיד יושב על רקע שקט,
-   בזמן שהפינות נשארות עשירות ומלאות תנועה. */
-.gears::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(58% 50% at 50% 42%,
-              rgba(13, 14, 18, .88) 0%,
-              rgba(13, 14, 18, .45) 52%,
-              transparent 78%);
-  pointer-events: none;
-}
-
-.gears__svg { width: 100%; height: 100%; display: block; }
-
-.gear {
-  fill: var(--gear-fill);
-  stroke: var(--gear-line);
-  stroke-width: 1.5;
-  /* הקו נשאר באותה עובי חזותית בכל קנה מידה — אחרת הגלגל הגדול יוצא מגושם */
-  vector-effect: non-scaling-stroke;
-  /* מרכז הסיבוב הוא מרכז הגלגל עצמו, לא פינת ה-SVG */
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-  animation: gear-spin var(--spin, 140s) linear infinite;
-}
-
-/* גלגל משנן מסתובב בכיוון ההפוך מזה שהוא נושך בו */
-.gear--rev { animation-direction: reverse; }
-
-/* גלגל האקסנט — האדום מהלוגו, קצת יותר נוכח */
-.gear--accent { fill: var(--gear-accent); stroke: rgba(240, 74, 80, .3); }
-
-@keyframes gear-spin {
-  to { transform: rotate(360deg); }
-}
-
-/* מכבדים בקשה למעט תנועה: הגלגלים נעצרים, הרקע נשאר.
-   .no-motion היא אותה בקשה בדיוק, רק מכפתור בפוטר במקום מהמערכת —
-   ולכן כל בלוק כזה בקוד מופיע בזוג. משנים אחד, משנים את שניהם. */
-@media (prefers-reduced-motion: reduce) {
-  .gear { animation: none; }
-}
-.no-motion .gear { animation: none; }
-
 img, svg, video { display: block; max-width: 100%; height: auto; }
 
 h1, h2, h3, h4 {
@@ -113,9 +46,10 @@ h1, h2, h3, h4 {
   text-wrap: balance;
 }
 
-h1 { font-size: var(--fs-display); font-weight: 800; }
-h2 { font-size: var(--fs-h2); }
-h3 { font-size: var(--fs-h3); line-height: var(--lh-snug); }
+/* כותרות ראשיות ב-Secular One — יש לו משקל אחד בלבד, ולכן 400 (אחרת הדפדפן מעבה מלאכותית) */
+h1 { font-size: var(--fs-display); font-family: var(--font-display); font-weight: 400; letter-spacing: 0; }
+h2 { font-size: var(--fs-h2); font-family: var(--font-display); font-weight: 400; letter-spacing: 0; }
+h3 { font-size: var(--fs-h3); line-height: var(--lh-snug); font-family: var(--font-display); font-weight: 400; letter-spacing: 0; }
 h4 { font-size: var(--fs-h4); line-height: var(--lh-snug); }
 
 p  { margin: 0; text-wrap: pretty; }
@@ -179,21 +113,50 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .section { padding-block: var(--section-y); position: relative; }
 
-/* כל הסקשנים שקופים — הרקע ושכבת גלגלי השיניים עוברים דרכם.
-   מה שמפריד ביניהם הוא קו־שיער דק ולא בלוק צבע, כדי לשמור על אווריריות.
-   ל-soft ול-tint יש הבהרה מזערית בלבד, כדי לתת מקצב לדף בלי לחסום את הרקע. */
-.section--soft { background: rgba(255, 255, 255, .014); }
-.section--tint { background: rgba(255, 255, 255, .025); }
+/* מקצב הדף: רגיל (אפור־תכלכל) · tint (לבן) · soft (עמוק יותר) · navy (כמו הפתיח) */
+.section--soft { background: var(--c-bg-soft); }
+.section--tint { background: var(--c-surface); }
 
-.section + .section::before,
-.hero::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--c-line), transparent);
+/* אזור יצירת הקשר — סוגר את הדף באותו כחול־דיו שפתח אותו */
+.section--navy {
+  --c-ink:         #F4F6FA;
+  --c-ink-2:       #C3C9D6;
+  --c-accent-text: #FF7A7E;
+  --c-focus:       #FF7A7E;
+  color: var(--c-ink);
+  background:
+    linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(180deg, var(--c-navy) 0%, var(--c-navy-deep) 100%);
 }
-.section + .section::before { inset-block-start: 0; }
+/* הטופס שבתוכו לבן, ולכן חוזר לצבעים הבהירים */
+.section--navy .form {
+  --c-ink:         #18223D;
+  --c-ink-2:       #465069;
+  --c-accent-text: #C8202A;
+  --c-focus:       #C8202A;
+  color: var(--c-ink);
+}
+
+/* ==========================================================================
+   גלגלי שיניים ברקע — רק באזורים הרגועים (מי אני, המלצות, יצירת קשר).
+   זוג משולב בשולי האזור, חצי מחוץ לדף, כדי שלא יישב מאחורי טקסט.
+   החיתוך בשכבה ולא בסקשן: overflow על הסקשן היה מבטל את ה-sticky שביצירת קשר.
+   ========================================================================== */
+.bg-gears { position: absolute; inset: 0; overflow: hidden; pointer-events: none; color: rgba(24, 34, 61, .055); }
+.section--navy .bg-gears { color: rgba(255, 255, 255, .05); }
+.bg-gears svg { position: absolute; width: clamp(260px, 38vw, 560px); }
+.bg-gears--start svg { inset-inline-start: 0; bottom: -60px; transform: translateX(34%) scaleX(-1); }
+.bg-gears--end svg   { inset-inline-end: 0; top: -40px; transform: translateX(-30%); }
+.bg-gears__gear {
+  fill: currentColor;
+  transform-origin: 0 0;
+  animation: gear-spin var(--spin) linear infinite;   /* gear-spin מוגדר ב-sections.css */
+}
+.bg-gears__gear--rev { animation-direction: reverse; }
+.bg-gears + .container { position: relative; }
+@media (prefers-reduced-motion: reduce) { .bg-gears__gear { animation: none; } }
+.no-motion .bg-gears__gear { animation: none; }
 
 /* ==========================================================================
    כותרות סקשן
@@ -201,17 +164,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .section-head { max-width: 720px; margin-bottom: var(--sp-7); }
 .section-head--center { margin-inline: auto; text-align: center; }
-
-/* קו אדום — מוטיב מרכזי מהלוגו */
-.rule {
-  width: 52px;
-  height: 2px;
-  background: linear-gradient(90deg, var(--c-accent-text), var(--c-accent));
-  border: 0;
-  margin: var(--sp-5) 0 0;
-  border-radius: 2px;
-}
-.section-head--center .rule { margin-inline: auto; }
 
 .lead {
   margin-top: var(--sp-5);
