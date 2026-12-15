@@ -700,7 +700,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: var(--sp-6) var(--sp-5);
+  padding: var(--sp-6) var(--sp-5) calc(var(--sp-6) + 20px);
   background: var(--c-surface);
   border-radius: var(--r-xl);
   box-shadow: var(--shadow-md);
@@ -710,7 +710,7 @@
 .flow__stage {
   position: relative;
   width: 100%;
-  max-width: 280px;
+  max-width: 360px;   /* לא להקטין: הסיום והכיתובים בגודל קבוע, והם עולים על המסלול */
   aspect-ratio: 360 / 520;
 }
 
@@ -775,13 +775,14 @@
 .flow__fin {
   position: absolute;
   inset-inline: 0;
-  inset-block-end: 0;
+  inset-block-end: -24px;   /* נמוך מהמסלול, שלא יעלה על "ליווי" */
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--sp-2);
   text-align: center;
 }
+@media (max-width: 480px) { .flow { padding-bottom: calc(var(--sp-6) + 44px); } .flow__fin { inset-block-end: -50px; } }
 .flow__mark { position: relative; display: block; width: 60px; height: 60px; }
 .flow__mark svg { width: 100%; height: 100%; display: block; }
 .flow__pulse {
