@@ -34,9 +34,8 @@
     return 'https://wa.me/' + (CFG.phoneIntl || '') + '?text=' + encodeURIComponent(text || '');
   }
 
-  /* כל קישורי הוואטסאפ בדף מסומנים ב-data-wa: הבועה הצפה, השורה בסקשן
-     "צור קשר" והשורה בפוטר. הכתובת כתובה מלאה גם ב-HTML עצמו, כדי שהם
-     יעבדו גם אם הקובץ הזה נכשל בטעינה; כאן רק מיישרים אותם לקונפיג. */
+  /* קישור הוואטסאפ שבפוטר מסומן ב-data-wa. הכתובת כתובה מלאה גם ב-HTML
+     עצמו, כדי שהוא יעבוד גם אם הקובץ הזה נכשל בטעינה; כאן רק מיישרים אותו לקונפיג. */
   $$('[data-wa]').forEach(function (el) {
     el.href = buildWhatsappUrl(CFG.whatsappGreeting);
   });
@@ -520,7 +519,7 @@
 
   if (form) {
 
-    var REQUIRED_TEXT = ['fullName', 'phone', 'email'];
+    var REQUIRED_TEXT = ['fullName', 'message'];
 
     function showStatus(type, html) {
       if (!statusBox) return;
@@ -554,32 +553,6 @@
       return digits.length >= 9 && digits.length <= 15;
     }
 
-    /* השדה "אז מה כן?" מוצג רק כשנבחרה האפשרות "אחר" */
-    var needOtherField = $('#needOtherField');
-    var needOtherInput = $('#needOther');
-
-    function isOtherSelected() {
-      var picked = form.querySelector('input[name="need"]:checked');
-      return !!picked && picked.value === 'אחר';
-    }
-
-    function syncNeedOther(focusIt) {
-      if (!needOtherField) return;
-      var show = isOtherSelected();
-      needOtherField.hidden = !show;
-      if (!show) {
-        needOtherInput.value = '';
-        setFieldError('needOther', false);
-      } else if (focusIt) {
-        needOtherInput.focus();
-      }
-    }
-
-    form.addEventListener('change', function (e) {
-      if (e.target.name === 'need') syncNeedOther(true);
-    });
-    syncNeedOther(false);   // המצב ההתחלתי, גם אחרי רענון שמשחזר בחירה
-
     /* focusin ולא input — כדי לספור גם מי שנגע בטופס ונטש בלי להקליד כלום */
     var formStarted = false;
     form.addEventListener('focusin', function () {
@@ -597,46 +570,32 @@
         var value = (el.value || '').trim();
         var bad = !value;
 
-        if (!bad && name === 'email') bad = !isValidEmail(value);
-        if (!bad && name === 'phone') bad = !isValidPhone(value);
 
         setFieldError(name, bad);
         if (bad) { ok = false; firstBad = firstBad || el; }
       });
 
-      var need = form.querySelector('input[name="need"]:checked');
-      setFieldError('need', !need);
-      if (!need) {
-        ok = false;
-        firstBad = firstBad || form.querySelector('input[name="need"]');
-      }
-
-      // "אחר" בלי הסבר לא אומר לי כלום — לכן הפירוט נדרש
-      var otherBad = isOtherSelected() && !needOtherInput.value.trim();
-      setFieldError('needOther', otherBad);
-      if (otherBad) {
-        ok = false;
-        firstBad = firstBad || needOtherInput;
-      }
+      // מספיק טלפון או מייל — מה שנוח לפונה. מה שנכתב חייב להיות תקין.
+      var tel  = form.elements.phone;
+      var mail = form.elements.email;
+      var hasTel  = !!tel.value.trim();
+      var hasMail = !!mail.value.trim();
+      var telBad  = hasTel ? !isValidPhone(tel.value) : !hasMail;
+      var mailBad = hasMail && !isValidEmail(mail.value);
+      setFieldError('phone', telBad);
+      setFieldError('email', mailBad);
+      if (telBad)  { ok = false; firstBad = firstBad || tel; }
+      if (mailBad) { ok = false; firstBad = firstBad || mail; }
 
       if (firstBad && firstBad.focus) firstBad.focus();
       return ok;
     }
 
     function collect() {
-      var need = form.querySelector('input[name="need"]:checked');
-      var needValue = need ? need.value : '';
-      var needOther = needOtherInput ? needOtherInput.value.trim() : '';
-      // כשנבחר "אחר", הפירוט מצורף לערך עצמו כדי שהפנייה תהיה מובנת בלי הצלבה
-      if (needValue === 'אחר' && needOther) needValue = 'אחר: ' + needOther;
-
       return {
         fullName:     form.elements.fullName.value.trim(),
-        businessName: form.elements.businessName.value.trim(),
         phone:        form.elements.phone.value.trim(),
         email:        form.elements.email.value.trim(),
-        need:         needValue,
-        needOther:    needOther,
         message:      form.elements.message.value.trim(),
         source:       'landing-page',
         pageUrl:      window.location.href,
@@ -649,13 +608,10 @@
         'פנייה חדשה מהאתר',
         '',
         'שם: ' + d.fullName,
-        d.businessName ? 'עסק: ' + d.businessName : '',
-        'טלפון: ' + d.phone,
-        'אימייל: ' + d.email,
+        d.phone ? 'טלפון: ' + d.phone : '',
+        d.email ? 'אימייל: ' + d.email : '',
         '',
-        'הצורך: ' + d.need,
-        d.message ? '' : '',
-        d.message ? 'מה מעסיק אותי: ' + d.message : ''
+        'במה אפשר לעזור: ' + d.message
       ].filter(function (line, i, arr) {
         return !(line === '' && arr[i - 1] === '');
       }).join('\n');
@@ -720,12 +676,6 @@
 
       var data = collect();
 
-      /* קוראים את בחירת הרדיו הגולמית ולא את data.need: ל-data.need כבר מוזג
-         הטקסט החופשי של "אחר", וטקסט שהמבקרת הקלידה לא נשלח לסטטיסטיקות.
-         חייב להיקרא כאן — form.reset() בהמשך מנקה את הבחירה. */
-      var needPicked = form.querySelector('input[name="need"]:checked');
-      var needBase   = needPicked ? needPicked.value : '';
-
       // אין כתובת שליחה מוגדרת → לא מעמידים פנים שנשלח, ומציעים דרך חלופית
       if (!CFG.webhookUrl) {
         showStatus('error',
@@ -742,9 +692,8 @@
       sendToWebhook(CFG.webhookUrl, data)
         .then(function () {
           form.reset();
-          syncNeedOther(false);   // reset מנקה את הבחירה, אבל לא מסתיר את השדה
           showStatus('ok', '<strong>תודה, הפנייה התקבלה.</strong><br>אחזור אליכם באופן אישי בהקדם.');
-          track('form_sent', { need: needBase });
+          track('form_sent');
         })
         .catch(function () {
           showStatus('error',
@@ -761,8 +710,7 @@
     form.addEventListener('input', function (e) {
       var name = e.target.name;
       if (REQUIRED_TEXT.indexOf(name) > -1) setFieldError(name, false);
-      if (name === 'need') setFieldError('need', false);
-      if (name === 'needOther') setFieldError('needOther', false);
+      if (name === 'email' || name === 'phone') { setFieldError('email', false); setFieldError('phone', false); }
     });
 
   }

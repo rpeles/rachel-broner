@@ -728,95 +728,50 @@
           בואו נבדוק יחד מה באמת צריך.
         </p>
 
-        <!-- הטלפון ראשון וגדול: רוב הלקוחות מתקשרים או כותבים מייל. -->
+        <!-- טלפון ומייל בלבד. וואטסאפ מופיע רק כשורה קטנה בפוטר (החלטה, 15.12.2026). -->
         <div class="contact__direct">
           <a class="contact__phone" id="linkPhone" href="tel:0533597303" aria-label="טלפון 053-359-7303">
             <span dir="ltr">053-359-7303</span>
           </a>
-          <a class="contact__link" id="linkMail" href="mailto:rachel@rachelbroner.co.il">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7.5 10 6 10-6"/>
-            </svg>
-            <span dir="ltr">rachel@rachelbroner.co.il</span>
-          </a>
-          <!-- אותה אפשרות שבבועה הצפה, אבל בתוך זרימת הדף:
-               מי שגולל עד לכאן לא צריך למצוא כפתור מרחף. -->
-          <a class="contact__link" data-wa
-             href="https://wa.me/972533597303?text=%D7%94%D7%99%D7%99%20%D7%A8%D7%97%D7%9C%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%90%D7%99%D7%9A%20%D7%90%D7%A4%D7%A9%D7%A8%20%D7%9C%D7%A2%D7%A9%D7%95%D7%AA%20%D7%A1%D7%93%D7%A8%20%D7%91%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99."
-             target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 11.5a8.4 8.4 0 0 1-12.9 7.1L3 20.5l1.9-5A8.4 8.4 0 1 1 21 11.5Z"/>
-            </svg>
-            <span>הודעה בוואטסאפ</span>
-          </a>
+          <a class="contact__mail" id="linkMail" href="mailto:rachel@rachelbroner.co.il"><span dir="ltr">rachel@rachelbroner.co.il</span></a>
         </div>
       </div>
 
       <!-- ===== הטופס ===== -->
       <form class="form reveal" id="leadForm" data-delay="1" novalidate>
 
-        <h3 class="form__title">ספרו לי קצת על העסק</h3>
+        <h3 class="form__title">השאירו פרטים ואחזור אליכם</h3>
 
-        <div class="form-row">
-          <div class="field">
-            <label class="field__label" for="fullName">שם מלא <span class="req" aria-hidden="true">*</span></label>
-            <!-- aria-describedby מקשר את הודעת השגיאה לשדה, כדי שקורא מסך
-                 יקריא את הסיבה ולא רק "שגוי". ההודעה מוסתרת עד שיש שגיאה,
-                 ולכן היא לא מוקראת סתם. אותו דפוס בכל שדות החובה. -->
-            <input class="input" type="text" id="fullName" name="fullName" autocomplete="name"
-                   aria-describedby="err-fullName" required>
-            <p class="field__error" id="err-fullName" data-error-for="fullName">נשמח לדעת איך קוראים לכם</p>
-          </div>
-          <div class="field">
-            <label class="field__label" for="businessName">שם העסק</label>
-            <input class="input" type="text" id="businessName" name="businessName" autocomplete="organization">
-          </div>
+        <!-- קצר בכוונה (15.12.2026): רק מה שצריך כדי לחזור אל מי שפנה.
+             aria-describedby מקשר את הודעת השגיאה לשדה, כדי שקורא מסך
+             יקריא את הסיבה ולא רק "שגוי". ההודעה מוסתרת עד שיש שגיאה. -->
+        <div class="field">
+          <label class="field__label" for="fullName">איך קוראים לכם? <span class="req" aria-hidden="true">*</span></label>
+          <input class="input" type="text" id="fullName" name="fullName" autocomplete="name"
+                 aria-describedby="err-fullName" required>
+          <p class="field__error" id="err-fullName" data-error-for="fullName">נשמח לדעת איך קוראים לכם</p>
         </div>
 
         <div class="form-row">
           <div class="field">
-            <label class="field__label" for="phone">טלפון <span class="req" aria-hidden="true">*</span></label>
+            <label class="field__label" for="phone">טלפון</label>
             <input class="input" type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" dir="ltr"
-                   aria-describedby="err-phone" required>
-            <p class="field__error" id="err-phone" data-error-for="phone">נדרש מספר טלפון תקין</p>
+                   aria-describedby="err-phone">
+            <p class="field__error" id="err-phone" data-error-for="phone">כתבו טלפון תקין או אימייל, מה שנוח לכם</p>
           </div>
           <div class="field">
-            <label class="field__label" for="email">אימייל <span class="req" aria-hidden="true">*</span></label>
+            <label class="field__label" for="email">או אימייל</label>
             <input class="input" type="email" id="email" name="email" autocomplete="email" dir="ltr"
-                   aria-describedby="err-email" required>
-            <p class="field__error" id="err-email" data-error-for="email">נדרשת כתובת אימייל תקינה</p>
+                   aria-describedby="err-email">
+            <p class="field__error" id="err-email" data-error-for="email">כתובת האימייל לא נראית תקינה</p>
           </div>
         </div>
-
-        <fieldset class="fieldset" aria-describedby="err-need">
-          <legend class="fieldset__legend">מה הכי מתאר את הצורך שלך? <span class="req" aria-hidden="true">*</span></legend>
-          <div class="radio-grid">
-            <!-- הטקסט עטוף ב-span כדי ש-text-wrap: balance יאזן את השורות
-                 ולא ישאיר מילה בודדת בשורה השנייה -->
-            <label class="radio"><input type="radio" name="need" value="אני רוצה לבנות מערכת לעסק" required><span class="radio__mark" aria-hidden="true"></span><span class="radio__text">אני רוצה לבנות מערכת לעסק</span></label>
-            <label class="radio"><input type="radio" name="need" value="יש לי מערכת אבל היא לא עובדת מספיק טוב"><span class="radio__mark" aria-hidden="true"></span><span class="radio__text">יש לי מערכת אבל היא לא עובדת מספיק טוב</span></label>
-            <label class="radio"><input type="radio" name="need" value="אני רוצה לעשות סדר בדאטה"><span class="radio__mark" aria-hidden="true"></span><span class="radio__text">אני רוצה לעשות סדר בדאטה</span></label>
-            <label class="radio"><input type="radio" name="need" value="אני רוצה אוטומציות"><span class="radio__mark" aria-hidden="true"></span><span class="radio__text">אני רוצה אוטומציות</span></label>
-            <label class="radio"><input type="radio" name="need" value="אני רוצה לבנות לבד וצריך ליווי"><span class="radio__mark" aria-hidden="true"></span><span class="radio__text">אני רוצה לבנות לבד וצריך ליווי</span></label>
-            <label class="radio"><input type="radio" name="need" value="אני איש/אשת אוטומציה או פיתוח וצריך ייעוץ"><span class="radio__mark" aria-hidden="true"></span><span class="radio__text">אני איש/אשת אוטומציה או פיתוח וצריך ייעוץ</span></label>
-            <label class="radio radio--wide"><input type="radio" name="need" value="אחר"><span class="radio__mark" aria-hidden="true"></span><span class="radio__text">אחר — משהו אחר לגמרי</span></label>
-          </div>
-          <p class="field__error" id="err-need" data-error-for="need" style="display:none">נא לבחור אחת מהאפשרויות</p>
-
-          <!-- נפתח רק כשנבחר "אחר". ה-JS מסיר את hidden וממקד את השדה. -->
-          <div class="field field--reveal" id="needOtherField" hidden>
-            <label class="field__label" for="needOther">אז מה כן? <span class="req" aria-hidden="true">*</span></label>
-            <input class="input" type="text" id="needOther" name="needOther"
-                   aria-describedby="err-needOther"
-                   placeholder="כתבו לי במילים שלכם">
-            <p class="field__error" id="err-needOther" data-error-for="needOther">נשמח לדעת במה מדובר</p>
-          </div>
-        </fieldset>
 
         <div class="field">
-          <label class="field__label" for="message">מה הכי מעסיק אותך כרגע?</label>
-          <textarea class="textarea" id="message" name="message"
-                    placeholder="ספרו לי מה מבולגן, מה קשה לכם לנהל או מה הייתם רוצים שיקרה אחרת."></textarea>
+          <label class="field__label" for="message">במה אפשר לעזור? <span class="req" aria-hidden="true">*</span></label>
+          <textarea class="textarea" id="message" name="message" aria-describedby="err-message" required
+                    placeholder="אפשר בכמה מילים: מה לוקח לכם הרבה זמן, או מה הייתם רוצים שיקרה לבד."></textarea>
+          <p class="field__error" id="err-message" data-error-for="message">כתבו בכמה מילים במה מדובר</p>
         </div>
 
         <!-- מלכודת ספאם — מוסתרת ממשתמשים אמיתיים -->
@@ -826,7 +781,7 @@
         </div>
 
         <button class="btn btn--primary btn--lg btn--block" type="submit" id="submitBtn">
-          שלחו לי ונראה מה נכון לעסק שלכם
+          שליחה
         </button>
 
         <p class="field__hint" style="text-align:center;margin-top:var(--sp-3)">
@@ -952,23 +907,20 @@
      שימו לב שהם חייבים להישאר אחים זה של זה — ראו את ההערה בבועה. -->
 <aside class="shortcuts" aria-label="קיצורי דרך ליצירת קשר">
 
-<!-- CTA דביק במובייל. הוואטסאפ יצא מכאן אל הבועה הצפה שמתחת,
-     כדי שלא יהיו שני כפתורי וואטסאפ זה על גבי זה. -->
+<!-- CTA דביק במובייל. המייל בבועה הצפה שמתחת. -->
 <div class="sticky-cta" id="stickyCta">
   <a class="btn btn--primary" href="#contact">בואו נדבר</a>
 </div>
 
-<!-- בועת וואטסאפ צפה — קיימת בכל גודל מסך ובכל מקום בדף.
-     חייבת לבוא אחרי הסרגל הדביק ב-DOM: הכלל `.sticky-cta.is-visible ~ .wa-fab`
+<!-- בועת מייל צפה — קיימת בכל גודל מסך ובכל מקום בדף.
+     חייבת לבוא אחרי הסרגל הדביק ב-DOM: הכלל `.sticky-cta.is-visible ~ .mail-fab`
      ב-components.css מרים אותה מעליו כשהוא נגלה, בלי שורת JS אחת.
-     הכתובת כתובה כאן במלואה בכוונה — כך הכפתור עובד גם בלי main.js. -->
-<a class="wa-fab" id="waFab" data-wa
-   href="https://wa.me/972533597303?text=%D7%94%D7%99%D7%99%20%D7%A8%D7%97%D7%9C%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%90%D7%99%D7%9A%20%D7%90%D7%A4%D7%A9%D7%A8%20%D7%9C%D7%A2%D7%A9%D7%95%D7%AA%20%D7%A1%D7%93%D7%A8%20%D7%91%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99."
-   target="_blank" rel="noopener"
-   aria-label="שליחת הודעה בוואטסאפ לרחל ברונר (נפתח בחלון חדש)">
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35Z"/>
-    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23a8.2 8.2 0 0 1 8.23 8.24c0 4.54-3.7 8.23-8.24 8.23Z"/>
+     מייל ולא וואטסאפ: רוב הפונים כותבים מייל (15.12.2026). -->
+<a class="mail-fab" id="mailFab"
+   href="mailto:rachel@rachelbroner.co.il"
+   aria-label="שליחת מייל לרחל ברונר">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7.5 10 6 10-6"/>
   </svg>
 </a>
 

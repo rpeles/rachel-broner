@@ -752,18 +752,9 @@
   color: #FFFFFF;
 }
 .contact__phone span { display: inline-block; }
-.contact__phone:hover { color: var(--c-accent-text); }
+.contact__mail { font-size: clamp(1.15rem, .95rem + .9vw, 1.5rem); font-weight: 600; color: #FFFFFF; text-decoration: underline; text-decoration-color: var(--c-accent-text); text-underline-offset: 6px; overflow-wrap: anywhere; }
+.contact__phone:hover, .contact__mail:hover { color: var(--c-accent-text); }
 
-.contact__link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-3);
-  min-height: 44px;             /* שטח מגע */
-  font-size: var(--fs-body);
-  color: var(--c-ink);
-}
-.contact__link svg { width: 22px; height: 22px; flex: none; color: var(--c-accent-text); }
-.contact__link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .form-row { display: grid; gap: var(--sp-4); }
 @media (min-width: 560px) { .form-row { grid-template-columns: repeat(2, 1fr); } }
