@@ -281,7 +281,7 @@
   gap: var(--sp-6);
   align-items: center;
   margin-top: var(--sp-7);
-  padding: clamp(40px, 5vw, 64px) clamp(24px, 4.5vw, 60px);
+  padding: clamp(36px, 3.5vw, 44px) clamp(24px, 4.5vw, 60px);
   background:
     linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0 / 56px 56px,
     linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0 / 56px 56px,
@@ -322,7 +322,7 @@
 .track-main__text .btn { margin-top: var(--sp-6); }
 
 /* ---------- מערכות שמסתנכרנות ---------- */
-.sync { width: 100%; max-width: 520px; margin-inline: auto; overflow: visible; }
+.sync { width: 100%; max-width: 430px; margin-inline: auto; overflow: visible; }
 .sync__gear {
   fill: #E4E9F3;
   /* מסתובב סביב 0,0 של הגלגל עצמו. לא fill-box: בגלגל עם 9 שיניים מרכז
@@ -361,10 +361,10 @@
 
 /* ==========================================================================
    פרויקטים — "במות"
-   לכל פרויקט צבע של המערכת שלו, מסך גדול, והתראות שקופצות ממנו.
+   מסך, כותרת קצרה, והתראות שקופצות ממנו.
    ========================================================================== */
 
-.stages { display: grid; gap: clamp(24px, 3vw, 36px); margin-top: var(--sp-7); }
+.stages { display: grid; gap: clamp(20px, 2.2vw, 28px); margin-top: var(--sp-6); }
 
 .stage {
   --stage-a: var(--c-navy);
@@ -374,21 +374,19 @@
   display: grid;
   gap: var(--sp-6);
   align-items: center;
-  padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 52px);
+  padding: clamp(28px, 3vw, 40px) clamp(20px, 4vw, 52px);
   background: linear-gradient(215deg, var(--stage-a), var(--stage-b));
   border-radius: var(--r-xl);
   color: rgba(255, 255, 255, .86);
   overflow: hidden;
 }
-/* הצבעים נלקחו מהמערכות עצמן, והוכהו כדי שטקסט לבן ייקרא היטב */
-.stage--crm  { --stage-a: #24508F; --stage-b: #142C57; --stage-ink: #142C57; }
-.stage--mail { --stage-a: #6D4BC4; --stage-b: #3B2585; --stage-ink: #3B2585; }
-.stage--vaad { --stage-a: #17805F; --stage-b: #0A4837; --stage-ink: #0A4837; }
+/* צבעי המותג בלבד: כחול־דיו, והאמצעית באדום */
+.stage--mail { --stage-a: #B81D24; --stage-b: #7E1016; --stage-ink: #8E1218; }
 
 @media (min-width: 960px) {
-  .stage { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 64px); }
+  .stage { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 64px); }
   /* הבמה האמצעית הפוכה, כדי שהעין תנוע מצד לצד */
-  .stage:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+  .stage:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
   .stage:nth-child(even) .stage__show { order: 2; }
 }
 
@@ -483,7 +481,6 @@
   line-height: 1.18;
   color: #FFFFFF;
 }
-.stage__type { margin-top: var(--sp-1); font-size: var(--fs-sm); color: rgba(255, 255, 255, .82); }
 .stage__result { margin-top: var(--sp-4); color: #FFFFFF; line-height: 1.75; }
 
 .stage__actions {
@@ -509,6 +506,85 @@
 .stage__more b { color: #FFFFFF; }
 
 /* ==========================================================================
+   מוסדות — טקסט קצר מימין, יומן נוכחות שאפשר ללחוץ עליו משמאל (js/sheet.js)
+   ========================================================================== */
+
+#mosdot { overflow: clip; }   /* הדף הנטוי לא ירחיב את העמוד בטלפון */
+.mosdot { display: grid; gap: var(--sp-7); align-items: center; }
+@media (min-width: 900px) { .mosdot { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--sp-8); } }
+.mosdot .lead { margin-top: var(--sp-4); }
+.mosdot .btn { margin-top: var(--sp-6); }
+.ticks { display: grid; gap: var(--sp-3); margin-top: var(--sp-5); }
+.ticks li { position: relative; padding-inline-start: 34px; line-height: 1.7; }
+/* אותו סימון אדום של "קרה לבד" */
+.ticks li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: .28em;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: var(--c-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 10.5 3.4 3.4L15 7' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100%;
+}
+
+/* ---------- יומן הנוכחות שבפתיח ---------- */
+.sheet { position: relative; justify-self: center; width: min(100%, 440px); }
+.sheet__paper {
+  padding: 22px 22px 46px;
+  background: var(--c-paper);
+  border-radius: 6px;
+  box-shadow: 0 26px 60px rgba(24, 34, 61, .2);
+  color: #18223D;
+  transform: rotate(-2deg);
+}
+.sheet__table { width: 100%; border-collapse: collapse; }
+.sheet__title { padding-bottom: 6px; text-align: start; font-family: var(--font-hand); font-size: 2.1rem; line-height: 1.1; }
+.sheet__table th, .sheet__table td { padding: 3px 2px; border-bottom: 1px solid rgba(24, 34, 61, .12); text-align: center; font-weight: 500; }
+.sheet__table tbody th { text-align: start; white-space: nowrap; }
+.sheet__table tbody tr { transition: background var(--dur) var(--ease); }
+.sheet__table tr.is-low { background: rgba(224, 38, 45, .1); }
+.sheet__cell {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 34px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #17805F;
+}
+.sheet__cell::before { content: "✓"; }
+.sheet__cell[aria-pressed="false"] { color: #C8202A; }
+.sheet__cell[aria-pressed="false"]::before { content: "✕"; }
+.sheet__cell:hover { background: rgba(24, 34, 61, .07); }
+.sheet__cell:focus-visible { outline-color: #C8202A; outline-offset: -2px; }
+.sheet__pct { min-width: 52px; font-variant-numeric: tabular-nums; font-weight: 700; }
+.is-low .sheet__pct { color: #B81D24; }
+/* ההודעה שהמערכת "שולחת" — כרטיס קטן על שולי הדף */
+.sheet__msg {
+  position: relative;
+  width: fit-content;
+  max-width: 94%;
+  margin: -24px auto 0;
+  padding: 12px 18px;
+  background: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(24, 34, 61, .22);
+  color: #18223D;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+.sheet__msg.is-alert { border-inline-start: 5px solid var(--c-accent); }
+
+/* ==========================================================================
    המלצות — הראשונה גדולה, והשאר בשני טורים
    ========================================================================== */
 
@@ -525,9 +601,7 @@
 
 @media (min-width: 760px) {
   .testimonials { grid-template-columns: repeat(2, 1fr); }
-  .testimonial:first-child { grid-column: 1 / -1; }
-  /* אחת שנשארה לבד בשורה האחרונה נמתחת לרוחב */
-  .testimonial:last-child:nth-child(even) { grid-column: 1 / -1; }
+  .testimonials > .testimonial:first-child { grid-column: 1 / -1; }
 }
 
 .testimonial__text {
@@ -562,18 +636,24 @@
 .testimonial__role { display: block; font-size: var(--fs-sm); color: var(--c-ink-3); line-height: 1.5; }
 
 /* ההמלצה הראשונה: החתימה בצד, והמשפט המסומן בגודל של כותרת */
-.testimonial:first-child { padding: clamp(28px, 4.5vw, 56px); box-shadow: var(--shadow-md); }
-.testimonial:first-child .testimonial__text strong {
+.testimonials > .testimonial:first-child { padding: clamp(28px, 4.5vw, 56px); box-shadow: var(--shadow-md); }
+.testimonials > .testimonial:first-child .testimonial__text strong {
   font-family: var(--font-display);
   font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.05rem);
   font-weight: 400;
   line-height: 1.45;
 }
 @media (min-width: 860px) {
-  .testimonial:first-child { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--sp-7); align-items: center; }
-  .testimonial:first-child .testimonial__author { order: -1; flex-direction: column; margin: 0; text-align: center; }
-  .testimonial:first-child .testimonial__avatar { width: 112px; height: 112px; }
+  .testimonials > .testimonial:first-child { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--sp-7); align-items: center; }
+  .testimonials > .testimonial:first-child .testimonial__author { order: -1; flex-direction: column; margin: 0; text-align: center; }
+  .testimonials > .testimonial:first-child .testimonial__avatar { width: 112px; height: 112px; }
 }
+
+/* שאר ההמלצות, נפתחות בלחיצה */
+.testimonials__more { grid-column: 1 / -1; }
+.testimonials__more summary { width: fit-content; margin-inline: auto; padding: var(--sp-2) var(--sp-4); font-weight: 600; color: var(--c-accent-text); cursor: pointer; }
+.testimonials__rest { display: grid; gap: var(--sp-5); margin-top: var(--sp-4); }
+@media (min-width: 760px) { .testimonials__rest { grid-template-columns: repeat(2, 1fr); } }
 
 /* ==========================================================================
    עליי
@@ -630,7 +710,7 @@
 .flow__stage {
   position: relative;
   width: 100%;
-  max-width: 360px;
+  max-width: 280px;
   aspect-ratio: 360 / 520;
 }
 

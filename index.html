@@ -97,6 +97,7 @@
     <nav class="nav__links" aria-label="ניווט ראשי">
       <a class="nav__link" href="#top">בית</a>
       <a class="nav__link" href="#work">פרויקטים</a>
+      <a class="nav__link" href="#mosdot">מוסדות</a>
       <a class="nav__link" href="#about">קצת עלי</a>
       <a class="nav__link" href="#solutions">פתרונות</a>
       <a class="nav__link" href="#testimonials">המלצות</a>
@@ -123,6 +124,7 @@
   <nav aria-label="ניווט מובייל">
     <a class="mobile-menu__link" href="#top">בית</a>
     <a class="mobile-menu__link" href="#work">פרויקטים</a>
+    <a class="mobile-menu__link" href="#mosdot">מוסדות</a>
     <a class="mobile-menu__link" href="#about">קצת עלי</a>
     <a class="mobile-menu__link" href="#solutions">פתרונות</a>
     <a class="mobile-menu__link" href="#testimonials">המלצות</a>
@@ -220,10 +222,7 @@
 
     <div class="section-head reveal">
       <h2>פרויקטים לדוגמה.</h2>
-      <p class="lead">
-        כמה מערכות שבניתי — מה היה מסובך, מה נבנה, ומה הפך לפשוט יותר.
-        לחצו על <strong>"להדמיה"</strong> ותנסו אותן בעצמכם — הנתונים לדוגמה, והשינויים שלכם נשמרים רק אצלכם בדפדפן.
-      </p>
+      <p class="lead">לחצו על <strong>"להדמיה"</strong> ותנסו אותן בעצמכם. הנתונים לדוגמה בלבד.</p>
     </div>
 
     <!-- כל פרויקט הוא "במה" בצבע של המערכת עצמה: מסך גדול, והתראות שקופצות
@@ -249,8 +248,7 @@
         </div>
         <div class="stage__text">
           <h3 class="stage__title">קליטת לקוח בלחיצה אחת</h3>
-          <p class="stage__type">CRM ואוטומציות</p>
-          <p class="stage__result">שולחים טופס — והשאר קורה לבד. התיקייה נפתחת, ייפוי הכוח יוצא לחתימה ותזכורות הגבייה נשלחות בלי שאף אחד יזכור.</p>
+          <p class="stage__result">שולחים טופס והשאר קורה לבד: התיקייה נפתחת, ייפוי הכוח יוצא לחתימה ותזכורות הגבייה נשלחות.</p>
           <div class="stage__actions">
             <button class="btn stage__try" type="button"
                     data-demo="demos/crm-finauto.html"
@@ -284,8 +282,7 @@
         </div>
         <div class="stage__text">
           <h3 class="stage__title">בניית מערכת דיוור פרטית ללקוחה</h3>
-          <p class="stage__type">מערכת דיוור</p>
-          <p class="stage__result">המערכת כבר באוויר ומפעילה את הניוזלטר שלי "סודות מהמקלדת" — בלי מנוי חודשי ובלי תלות בשירות חיצוני. אפשר לשחק בהדמיה.</p>
+          <p class="stage__result">המערכת כבר באוויר ומפעילה את הניוזלטר שלי "סודות מהמקלדת", בלי מנוי חודשי.</p>
           <div class="stage__actions">
             <button class="btn stage__try" type="button"
                     data-demo="demos/newsletter.html"
@@ -317,8 +314,7 @@
         </div>
         <div class="stage__text">
           <h3 class="stage__title">ועד בית, בלי כאב ראש</h3>
-          <p class="stage__type">מערכת ניהול ועד בית</p>
-          <p class="stage__result">הגבייה מתבצעת בפשטות. רואים בשנייה מה יש בקופה, מי חייב וכמה — בלי לרדוף אחרי אף אחד.</p>
+          <p class="stage__result">רואים בשנייה מה יש בקופה, מי חייב וכמה, בלי לרדוף אחרי אף אחד.</p>
           <div class="stage__actions">
             <button class="btn stage__try" type="button"
                     data-demo="demos/vaad-bayit.html"
@@ -334,6 +330,43 @@
 
     </div>
 
+  </div>
+</section>
+
+<!-- ==========================================================================
+     מוסדות — חלק קצר בתוך העמוד, בגובה של מסך אחד (החלטת רחל, 15.12.2026).
+     קישור ישיר למנהלות: rachelbroner.co.il/#mosdot
+     ========================================================================== -->
+<section class="section section--soft" id="mosdot">
+  <div class="container mosdot">
+
+    <div class="mosdot__text reveal">
+      <h2>המזכירות שלכם שוות יותר מזה</h2>
+      <p class="lead">לסמינרים, למרכזי השתלמויות ולמוסדות לימוד: מערכת שעושה את העבודה החוזרת לבד.</p>
+      <ul class="ticks">
+        <li><b>נוכחות</b> נרשמת פעם אחת, ורואים מיד מי מתחת ל-80%.</li>
+        <li><b>פניות והרשמה</b> נכנסות לבד למקום אחד, ומגיעות למי שמטפל.</li>
+        <li><b>אישורי לימודים</b> נוצרים ונשלחים לבד במייל.</li>
+      </ul>
+      <a class="btn btn--primary btn--lg" href="#contact">בואו נדבר</a>
+    </div>
+
+    <!-- יומן לדוגמה, שמות מומצאים. לחיצה על יום משנה נוכחות (js/sheet.js). -->
+    <div class="sheet" id="sheet">
+      <div class="sheet__paper">
+        <table class="sheet__table">
+          <caption class="sheet__title">יומן נוכחות</caption>
+          <thead><tr><th scope="col"><span class="visually-hidden">שם</span></th><th scope="col">א</th><th scope="col">ב</th><th scope="col">ג</th><th scope="col">ד</th><th scope="col">ה</th><th scope="col"><span class="visually-hidden">אחוז נוכחות</span></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">שירה כ.</th><td><button class="sheet__cell" type="button" aria-pressed="true" aria-label="שירה כ., יום ראשון"></button></td><td><button class="sheet__cell" type="button" aria-pressed="true" aria-label="שירה כ., יום שני"></button></td><td><button class="sheet__cell" type="button" aria-pressed="true" aria-label="שירה כ., יום שלישי"></button></td><td><button class="sheet__cell" type="button" aria-pressed="true" aria-label="שירה כ., יום רביעי"></button></td><td><button class="sheet__cell" type="button" aria-pressed="true" aria-label="שירה כ., יום חמישי"></button></td><td class="sheet__pct"></td></tr>
+            <tr><th scope="row">חני ל.</th><td><button class="sheet__cell" type="button" aria-pressed="true" aria-label="חני ל., יום ראשון"></button></td><td><button class="sheet__cell" type="button" aria-pressed="true" aria-label="חני ל., יום שני"></button></td><td><button class="sheet__cell" type="button" aria-pressed="false" aria-label="חני ל., יום שלישי"></button></td><td><button class="sheet__cell" type="button" aria-pressed="true" aria-label="חני ל., יום רביעי"></button></td><td><button class="sheet__cell" type="button" aria-pressed="true" aria-label="חני ל., יום חמישי"></button></td><td class="sheet__pct"></td></tr>
+            <tr><th scope="row">אסתי מ.</th><td><button class="sheet__cell" type="button" aria-pressed="true" aria-label="אסתי מ., יום ראשון"></button></td><td><button class="sheet__cell" type="button" aria-pressed="true" aria-label="אסתי מ., יום שני"></button></td><td><button class="sheet__cell" type="button" aria-pressed="true" aria-label="אסתי מ., יום שלישי"></button></td><td><button class="sheet__cell" type="button" aria-pressed="false" aria-label="אסתי מ., יום רביעי"></button></td><td><button class="sheet__cell" type="button" aria-pressed="true" aria-label="אסתי מ., יום חמישי"></button></td><td class="sheet__pct"></td></tr>
+            <tr><th scope="row">מירי ש.</th><td><button class="sheet__cell" type="button" aria-pressed="true" aria-label="מירי ש., יום ראשון"></button></td><td><button class="sheet__cell" type="button" aria-pressed="true" aria-label="מירי ש., יום שני"></button></td><td><button class="sheet__cell" type="button" aria-pressed="true" aria-label="מירי ש., יום שלישי"></button></td><td><button class="sheet__cell" type="button" aria-pressed="true" aria-label="מירי ש., יום רביעי"></button></td><td><button class="sheet__cell" type="button" aria-pressed="true" aria-label="מירי ש., יום חמישי"></button></td><td class="sheet__pct"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sheet__msg" id="sheetMsg" role="status">נסו: לחצו על אחד הימים של חני</p>
+    </div>
   </div>
 </section>
 
@@ -355,20 +388,12 @@
         <h2>מי אני?</h2>
         <div class="about__body">
           <p>
-            אחרי שנים של למידה ועבודה בהייטק, צברתי ידע, ניסיון ומקצועיות שמאפשרים לי
-            לקחת את האתגרים העסקיים שלכם ולהפוך אותם
-            <strong>לפתרונות טכנולוגיים חכמים ויעילים.</strong>
+            אחרי שנים של למידה ועבודה בהייטק, אני מפתחת לעסקים ולמוסדות את מה שחסר להם
+            כדי לעבוד בסדר.
           </p>
           <p>
-            אני אקשיב, אבין איך העסק שלכם עובד, אזהה איפה אפשר להשתפר —
-            ואבנה עבורכם את הפתרון שמתאים באמת לצרכים שלכם.
-          </p>
-          <p>
-            זה יכול להיות מערכת, אוטומציה, חיבור בין כלים או פשוט דרך טובה יותר
-            לעשות דברים.
-          </p>
-          <p>
-            המטרה שלי היא פשוטה: למצוא את הדרך הטכנולוגית שתעבוד הכי טוב עבורכם.
+            אני אקשיב, אבין איך אתם עובדים, ואבנה את מה שמתאים באמת: מערכת, אוטומציה,
+            חיבור בין כלים, או פשוט דרך טובה יותר לעשות דברים.
           </p>
         </div>
         <p class="about__signature">
@@ -435,11 +460,7 @@
 
     <div class="section-head reveal">
       <h2>אז מה אני מציעה?</h2>
-      <p class="lead">
-        אני באמת מאמינה שאין דרך אחת נכונה לנהל עסק.
-        לכל עסק יש צרכים אחרים, לכל אדם יש דרך עבודה אחרת —
-        ולכן גם הדרך שבה עובדים איתי יכולה להיראות אחרת.
-      </p>
+      <p class="lead">לכל עסק יש דרך עבודה אחרת, ולכן יש שלוש דרכים לעבוד איתי.</p>
     </div>
 
     <!-- המסלול המרכזי — פאנל רחב עם גלגלי השיניים. שני המסלולים האחרים מתחתיו. -->
@@ -449,12 +470,8 @@
         <h3 class="track-main__title">סדר בעסק</h3>
         <p class="track-main__for">אני בונה. העסק שלך מתנהל.</p>
         <p>
-          מערכת שמותאמת בדיוק לעסק שלך — נעימה, פשוטה ונוחה לעבודה,
-          עם כל הנתונים במקום אחד.
-        </p>
-        <p>
-          המטרה היא לא עוד מערכת שצריך ללמוד לעבוד איתה, אלא מערכת שתלווה את העסק
-          לאורך זמן ותעשה לך סדר, שליטה ושקט.
+          מערכת שמותאמת בדיוק לעסק שלך, פשוטה ונוחה, עם כל הנתונים במקום אחד.
+          לא עוד מערכת שצריך ללמוד לעבוד איתה.
         </p>
         <a class="btn btn--primary btn--lg" href="#contact">בואו נבדוק מה מתאים לכם</a>
       </div>
@@ -509,13 +526,11 @@
         <h3 class="track__title">בונים ביחד</h3>
         <p class="track__for">אתם בונים, אני מכוונת.</p>
         <p class="card__text">
-          למי שמאוד טכנולוגי ורוצה לבנות את המערכת בעצמו, אבל צריך מישהי מקצועית
-          שתעשה סדר, תחשוב איתו, תכוון ותעזור לקבל את ההחלטות הנכונות בדרך.
+          למי שרוצה לבנות את המערכת בעצמו, וצריך מישהי מקצועית שתעשה סדר, תכוון ותעזור להחליט נכון בדרך.
         </p>
         <div class="track__cta">
           <a class="link-arrow" href="#contact">
             לפרטים על המסלול
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
           </a>
         </div>
       </article>
@@ -524,15 +539,11 @@
         <h3 class="track__title">ייעוץ דאטה</h3>
         <p class="track__for">ייעוץ למי שבונה מערכות.</p>
         <p class="card__text">
-          למפתחי מערכות, אנשי אוטומציה ובוני מערכות שרוצים לקבל החלטות נכונות יותר
-          בכל מה שקשור לדאטה ולדאטה בייסים.
-          אפיון נכון, בחירת בסיס נתונים, מבנה מידע, תכנון נכון של המערכת וחשיבה קדימה —
-          כדי לבנות מערכת טובה שלא תיצור כאב ראש בהמשך.
+          למפתחים ולאנשי אוטומציה: אפיון, בחירת בסיס נתונים ומבנה מידע נכון, לפני שזה הופך לכאב ראש.
         </p>
         <div class="track__cta">
           <a class="link-arrow" href="#contact">
             לקביעת ייעוץ
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
           </a>
         </div>
       </article>
@@ -544,8 +555,7 @@
 <!-- ==========================================================================
      המלצות
      להוספת המלצה: לשכפל בלוק <figure class="card testimonial"> ולהוסיף אותו
-     בסוף .testimonials. הראשונה מוצגת גדולה לרוחב, והשאר בשני טורים;
-     אם נשארת אחת לבד בשורה היא נמתחת לרוחב. המשפט שב-<strong> מסומן במרקר.
+     ב-.testimonials__rest (נפתח בלחיצה). הראשונה גדולה לרוחב, שתיים מתחתיה, והשאר מוסתרות. המשפט שב-<strong> מסומן במרקר.
      ========================================================================== -->
 <section class="section" id="testimonials">
   <!-- גלגלי שיניים ברקע, דקורציה. הצורות מוגדרות באיור "המערכת שלכם" (#solutions) -->
@@ -647,7 +657,11 @@
         </figcaption>
       </figure>
 
-      <figure class="card testimonial reveal">
+      <details class="testimonials__more">
+        <summary>עוד המלצות</summary>
+        <div class="testimonials__rest">
+
+      <figure class="card testimonial">
         <blockquote class="testimonial__text">
           <p>
             רחלי, תודה רבה על העזרה שלך באוטומציה של העסק שלי. כל מי שסיפרתי לו
@@ -675,7 +689,7 @@
         </figcaption>
       </figure>
 
-      <figure class="card testimonial reveal">
+      <figure class="card testimonial">
         <blockquote class="testimonial__text">
           <p>
             איך שהגעתי לרחלי, ידעתי שהגעתי למקום הנכון. הייתי צריכה עזרה עם העסק,
@@ -701,6 +715,9 @@
           </span>
         </figcaption>
       </figure>
+
+        </div>
+      </details>
 
     </div>
   </div>
@@ -813,14 +830,13 @@
       <span class="newsletter-bar__eyebrow">ניוזלטר שבועי · בחינם</span>
       <p class="newsletter-bar__title" id="newsletter-title">סודות מהמקלדת</p>
       <p class="newsletter-bar__lead">
-        הטיפ השבועי שיחסוך לכם זמן, עצבים — או לפחות עוד חיפוש אחד בגוגל.
+        הטיפ השבועי שיחסוך לכם זמן, עצבים, או לפחות עוד חיפוש אחד בגוגל.
       </p>
     </div>
 
     <a class="btn btn--primary newsletter-bar__cta"
        href="https://news.rachelbroner.co.il/" target="_blank" rel="noopener">
       אני בפנים
-      <span aria-hidden="true">←</span>
     </a>
 
   </div>
@@ -852,6 +868,7 @@
         <ul class="footer__list">
           <li><a href="#top">בית</a></li>
           <li><a href="#work">פרויקטים</a></li>
+          <li><a href="#mosdot">מוסדות</a></li>
           <li><a href="#about">קצת עלי</a></li>
           <li><a href="#solutions">פתרונות</a></li>
           <li><a href="#testimonials">המלצות</a></li>
@@ -955,7 +972,7 @@
   <span class="promo__eyebrow">ניוזלטר שבועי · בחינם</span>
   <p class="promo__title" id="promoTitle">סודות מהמקלדת</p>
   <p class="promo__lead" id="promoLead">
-    הטיפ השבועי שיחסוך לכם זמן, עצבים — או לפחות עוד חיפוש אחד בגוגל.
+    הטיפ השבועי שיחסוך לכם זמן, עצבים, או לפחות עוד חיפוש אחד בגוגל.
   </p>
 
   <!-- שלוש ההבטחות מדף ההרשמה, בקיצור: אייקון וכותרת בלבד, בלי משפט
@@ -999,6 +1016,7 @@
 <script src="js/config.js"></script>
 <script src="js/analytics.js"></script>
 <script src="js/main.js"></script>
+<script src="js/sheet.js"></script>
 
 </body>
 </html>
