@@ -263,6 +263,11 @@ button.project__media:focus-visible .project__zoom-hint {
   /* בדיוק ארבע המלצות: 2×2 במקום שורה של שלוש ועוד אחת לבד */
   .testimonials--grid:has(> .testimonial:nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
 
+  /* בדיוק חמש המלצות: שלוש בשורה, ומתחתן שתיים ממורכזות (רשת של 6, כל כרטיס על 2) */
+  .testimonials--grid:has(> .testimonial:nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr); }
+  .testimonials--grid:has(> .testimonial:nth-child(5):last-child) > .testimonial { grid-column: span 2; }
+  .testimonials--grid:has(> .testimonial:nth-child(5):last-child) > .testimonial:nth-child(4) { grid-column: 2 / span 2; }
+
   .testimonials--grid .testimonial:last-child:nth-child(odd) {
     grid-column: auto;
     max-width: none;
