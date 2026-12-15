@@ -408,7 +408,9 @@
   cursor: zoom-in;
   transition: transform .5s var(--ease);
 }
-.stage__screen img { width: 100%; height: auto; border-radius: 6px; }
+/* היחס נעול בכוונה: סינון אינטרנט (אתרוג, רימון) מחליף לפעמים תמונה בתמונה
+   ריקה במידות אחרות, ובלי נעילה היא מותחת את כל הבמה. */
+.stage__screen img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: top; border-radius: 6px; }
 
 /* המסך נוטה אל הטקסט, ומתיישר כשמתקרבים אליו עם העכבר או המקלדת */
 @media (min-width: 960px) {
