@@ -122,6 +122,9 @@ function doPost(e) {
 
     MailApp.sendEmail(opts);
 
+    /* אחרי המייל, ובנפרד ממנו: כשל ב-CRM לא מפיל את המייל */
+    sendToCrm(d);
+
     return reply(true);
 
   } catch (err) {
@@ -171,6 +174,55 @@ function testSend() {
     pageUrl: 'https://rachelbroner.co.il/',
     submittedAt: new Date().toISOString()
   })}});
+}
+
+
+/* --------------------------------------------------------------------------
+   העברה ל-CRM (crm/SPEC.md 7.1) — הפנייה נכנסת כליד חדש במערכת.
+
+   פעיל רק אחרי שמגדירים שני ערכים ב"הגדרות הפרויקט" ← "מאפייני סקריפט"
+   (Script Properties) — לא בקוד:
+     CRM_URL    https://crm.rachelbroner.co.il/api/intake/leads
+     CRM_TOKEN  הטוקן מהגדרות ה-CRM ← "טוקנים לאינטגרציות"
+   בלי שניהם — הפונקציה לא עושה כלום, והטופס ממשיך לשלוח מייל כרגיל.
+
+   לא נשלחים כתובת העמוד וזמן השליחה (מזעור מידע). אם ה-CRM נכשל,
+   נשלח מייל התראה — והפנייה עצמה כבר במייל הרגיל.
+   -------------------------------------------------------------------------- */
+function sendToCrm(d) {
+  const props = PropertiesService.getScriptProperties();
+  const url = props.getProperty('CRM_URL');
+  const token = props.getProperty('CRM_TOKEN');
+  if (!url || !token) return;
+
+  try {
+    const res = UrlFetchApp.fetch(url, {
+      method: 'post',
+      contentType: 'application/json',
+      headers: { Authorization: 'Bearer ' + token },
+      muteHttpExceptions: true,
+      payload: JSON.stringify({
+        full_name: d.fullName,
+        business_name: d.businessName,
+        phone: d.phone,
+        email: d.email,
+        need: d.need,
+        concerns: d.message,
+        utm_source: d.utm_source,
+        utm_campaign: d.utm_campaign
+      })
+    });
+    if (res.getResponseCode() !== 200) throw new Error('CRM ' + res.getResponseCode());
+  } catch (err) {
+    try {
+      MailApp.sendEmail({
+        to: recipients(),
+        subject: 'הפנייה לא נכנסה ל-CRM',
+        body: 'הפנייה נשלחה במייל, אבל לא נכנסה ל-CRM (' + err + ').\nצריך להוסיף אותה ידנית.',
+        name: FROM_NAME
+      });
+    } catch (ignored) {}
+  }
 }
 
 
