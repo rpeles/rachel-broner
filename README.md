@@ -133,7 +133,7 @@ webhookUrl: "https://script.google.com/macros/s/AKfy.../exec",
 
 **סדר הסקשנים:**
 ```
-בית (#top) · קצת עלי (#about) · פרויקטים (#work) ·
+בית (#top) · קצת עלי (#about) · פרויקטים (#work) · מוסדות (#mosdot) ·
 פתרונות (#solutions) · המלצות (#testimonials) · צור קשר (#contact) ·
 רצועת ניוזלטר · פוטר
 ```

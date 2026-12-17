@@ -96,9 +96,9 @@
 
     <nav class="nav__links" aria-label="ניווט ראשי">
       <a class="nav__link" href="#top">בית</a>
+      <a class="nav__link" href="#about">קצת עלי</a>
       <a class="nav__link" href="#work">פרויקטים</a>
       <a class="nav__link" href="#mosdot">מוסדות</a>
-      <a class="nav__link" href="#about">קצת עלי</a>
       <a class="nav__link" href="#solutions">פתרונות</a>
       <a class="nav__link" href="#testimonials">המלצות</a>
       <a class="nav__link" href="#contact">צור קשר</a>
@@ -119,9 +119,9 @@
 <div class="mobile-menu" id="mobileMenu">
   <nav aria-label="ניווט מובייל">
     <a class="mobile-menu__link" href="#top">בית</a>
+    <a class="mobile-menu__link" href="#about">קצת עלי</a>
     <a class="mobile-menu__link" href="#work">פרויקטים</a>
     <a class="mobile-menu__link" href="#mosdot">מוסדות</a>
-    <a class="mobile-menu__link" href="#about">קצת עלי</a>
     <a class="mobile-menu__link" href="#solutions">פתרונות</a>
     <a class="mobile-menu__link" href="#testimonials">המלצות</a>
     <a class="mobile-menu__link" href="#contact">צור קשר</a>
@@ -206,8 +206,121 @@
 </section>
 
 <!-- ==========================================================================
+     קצת עלי
+     ========================================================================== -->
+<section class="section" id="about">
+  <!-- גלגלי שיניים ברקע, דקורציה. הצורות מוגדרות באיור "המערכת שלכם" (#solutions) -->
+  <div class="bg-gears bg-gears--end" aria-hidden="true">
+    <svg viewBox="-200 -200 514 633" focusable="false">
+      <g transform="scale(2)"><use class="bg-gears__gear" href="#gear-lg"/></g>
+      <g transform="translate(162 280.6) rotate(5) scale(1.516)"><use class="bg-gears__gear" href="#gear-md" style="--ratio:-1.3333"/></g>
+    </svg>
+  </div>
+  <div class="container">
+    <div class="about">
+
+      <div class="about__text reveal">
+        <!-- פותחים בשאלה ומסיימים ב"אני רחל", בשורות קצרות (17.12.2026, הערות הקופירייטרית).
+             כל שורה עד כ-40 תווים, כדי שלא תישבר בטלפון -->
+        <h2>מכירים את הבוקר הזה?</h2>
+        <div class="about__body">
+          <p>
+            מגיעים למשרד, פותחים מחשב, מכינים קפה.<br>
+            ומול העיניים מחכות המשימות<br>
+            שנדחו משלשום לאתמול ומאתמול להיום.
+          </p>
+          <p>
+            לתזכר לקוחות על תשלום<br>
+            (ובואו נודה, זה לא נעים).<br>
+            להכין אישור.<br>
+            לעדכן את הטבלה.
+          </p>
+          <p>
+            ואז טלפון מלקוח עצבני:<br>
+            "מה עם המסמך שהבטחתם לי?"
+          </p>
+          <p>
+            הופ, עבר עוד בוקר של כיבוי שריפות.<br>
+            והקפה כבר קר. אוף.
+          </p>
+          <p class="about__turn">עכשיו אגלה לכם סוד: אפשר אחרת.</p>
+          <p>
+            אחרי שנים של למידה ועבודה בהייטק,<br>
+            אני מפתחת מערכות ואוטומציות<br>
+            שעושות את העבודה הזאת במקומכם.
+          </p>
+          <p>
+            קודם אקשיב ואבין איך אתם עובדים.<br>
+            אחר כך אבנה בדיוק מה שאתם צריכים.<br>
+            ואשאר לידכם גם אחרי שהכול עובד.
+          </p>
+          <p>
+            ואתם? תשבו רגל על רגל.<br>
+            אה, לא...<br>
+            תתמקדו במה שאתם אוהבים, ובעוד לקוחות.<br>
+            עם קפה חם :)
+          </p>
+        </div>
+        <p class="about__lead">אני רחל, ואני מורידה מכם את העבודה השחורה.</p>
+        <p class="about__signature">
+          <b>רחל ברונר</b>
+          <span>מפתחת מערכות ואוטומציות</span>
+        </p>
+      </div>
+
+      <!-- ==================================================================
+           מסע העבודה — הסמן מהלוגו נוסע בין השלבים, וכל גלגל שיניים מתחיל
+           להסתובב ברגע שהוא מגיע אליו. התחנות עצמן נבנות ב-main.js לפי
+           נקודות אמיתיות על המסלול, כדי שהגלגל ישב עליו בדיוק.
+           ================================================================== -->
+      <div class="flow reveal" data-delay="1">
+        <h3 class="flow__title">איך נראה פרויקט איתי</h3>
+        <svg width="0" height="0" class="visually-hidden" aria-hidden="true"><defs>
+          <linearGradient id="flowGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FF6E73"/><stop offset="100%" stop-color="#E0262D"/>
+          </linearGradient>
+          <!-- סמן העכבר מהלוגו. הקצה שלו ב-0,0 -->
+          <symbol id="curMark" viewBox="-14 -1 16 21">
+            <path d="M0,0 L0,17 L-4.3,13.2 L-7,19 L-9.8,17.7 L-7,12.1 L-12.4,12.1 Z"
+                  fill="#fff" stroke="#15161C" stroke-width="1.4" stroke-linejoin="round"/>
+          </symbol>
+          <!-- הסמל מהלוגו: גלגל שיניים אדום עם מטרה במרכז -->
+          <symbol id="hitMark" viewBox="0 0 100 100">
+            <path fill="#E0262D" d="M86.63,44.79L95.88,46.63A46,46 0 0 1 95.88,53.37L86.63,55.21A37,37 0 0 1 84.33,63.80L91.41,70.02A46,46 0 0 1 88.05,75.86L79.12,72.83A37,37 0 0 1 72.83,79.12L75.86,88.05A46,46 0 0 1 70.02,91.41L63.80,84.33A37,37 0 0 1 55.21,86.63L53.37,95.88A46,46 0 0 1 46.63,95.88L44.79,86.63A37,37 0 0 1 36.20,84.33L29.98,91.41A46,46 0 0 1 24.14,88.05L27.17,79.12A37,37 0 0 1 20.88,72.83L11.95,75.86A46,46 0 0 1 8.59,70.02L15.67,63.80A37,37 0 0 1 13.37,55.21L4.12,53.37A46,46 0 0 1 4.12,46.63L13.37,44.79A37,37 0 0 1 15.67,36.20L8.59,29.98A46,46 0 0 1 11.95,24.14L20.88,27.17A37,37 0 0 1 27.17,20.88L24.14,11.95A46,46 0 0 1 29.98,8.59L36.20,15.67A37,37 0 0 1 44.79,13.37L46.63,4.12A46,46 0 0 1 53.37,4.12L55.21,13.37A37,37 0 0 1 63.80,15.67L70.02,8.59A46,46 0 0 1 75.86,11.95L72.83,20.88A37,37 0 0 1 79.12,27.17L88.05,24.14A46,46 0 0 1 91.41,29.98L84.33,36.20A37,37 0 0 1 86.63,44.79Z"/>
+            <g transform="translate(50 50)">
+              <circle r="20" fill="none" stroke="#fff" stroke-width="5.5"/>
+              <circle r="11" fill="none" stroke="#fff" stroke-width="5.5"/>
+              <circle r="3.6" fill="#fff"/>
+            </g>
+          </symbol>
+        </defs></svg>
+
+        <div class="flow__stage" id="flowStage">
+          <svg class="flow__svg" viewBox="0 0 360 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <path class="flow__track" d="M 284 38 C 284 90, 76 94, 76 146 C 76 198, 284 202, 284 254 C 284 306, 76 310, 76 362 C 76 406, 180 398, 180 436"/>
+            <path class="flow__prog" id="flowPath" d="M 284 38 C 284 90, 76 94, 76 146 C 76 198, 284 202, 284 254 C 284 306, 76 310, 76 362 C 76 406, 180 398, 180 436"/>
+          </svg>
+
+          <div class="flow__scale" aria-hidden="true"><div class="flow__cursor"><svg class="flow__cur"><use href="#curMark"/></svg></div></div>
+
+          <div class="flow__fin">
+            <span class="flow__mark" aria-hidden="true">
+              <span class="flow__pulse"></span>
+              <svg><use href="#hitMark"/></svg>
+            </span>
+            <b>קלענו לעסק שלך 🎯</b>
+            <span class="flow__sub">מערכת שמתאימה בדיוק לכם</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
      פרויקטים
-     מיד אחרי הפתיח, בכוונה (בקשת רחל, 15.12.2026): זה הדבר הכי חשוב להראות בעמוד.
+     אחרי "קצת עלי" (17.12.2026): גולשים לא הבינו מי רחל לפני שהגיעו לפרויקטים.
      שלושת המסכים פותחים הדמיה חיה בלייטבוקס (ראו התיקייה demos/).
      ========================================================================== -->
 <section class="section section--tint" id="work">
@@ -365,91 +478,9 @@
 </section>
 
 <!-- ==========================================================================
-     קצת עלי
-     ========================================================================== -->
-<section class="section" id="about">
-  <!-- גלגלי שיניים ברקע, דקורציה. הצורות מוגדרות באיור "המערכת שלכם" (#solutions) -->
-  <div class="bg-gears bg-gears--end" aria-hidden="true">
-    <svg viewBox="-200 -200 514 633" focusable="false">
-      <g transform="scale(2)"><use class="bg-gears__gear" href="#gear-lg"/></g>
-      <g transform="translate(162 280.6) rotate(5) scale(1.516)"><use class="bg-gears__gear" href="#gear-md" style="--ratio:-1.3333"/></g>
-    </svg>
-  </div>
-  <div class="container">
-    <div class="about">
-
-      <div class="about__text reveal">
-        <h2>מי אני?</h2>
-        <div class="about__body">
-          <p>
-            אחרי שנים של למידה ועבודה בהייטק, אני מפתחת לעסקים ולמוסדות את מה שחסר להם
-            כדי לעבוד בסדר.
-          </p>
-          <p>
-            אני אקשיב, אבין איך אתם עובדים, ואבנה את מה שמתאים באמת: מערכת, אוטומציה,
-            חיבור בין כלים, או פשוט דרך טובה יותר לעשות דברים.
-          </p>
-        </div>
-        <p class="about__signature">
-          <b>רחל ברונר</b>
-          <span>מפתחת מערכות ואוטומציות</span>
-        </p>
-      </div>
-
-      <!-- ==================================================================
-           מסע העבודה — הסמן מהלוגו נוסע בין השלבים, וכל גלגל שיניים מתחיל
-           להסתובב ברגע שהוא מגיע אליו. התחנות עצמן נבנות ב-main.js לפי
-           נקודות אמיתיות על המסלול, כדי שהגלגל ישב עליו בדיוק.
-           ================================================================== -->
-      <div class="flow reveal" data-delay="1">
-        <h3 class="flow__title">איך נראה פרויקט איתי</h3>
-        <svg width="0" height="0" class="visually-hidden" aria-hidden="true"><defs>
-          <linearGradient id="flowGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#FF6E73"/><stop offset="100%" stop-color="#E0262D"/>
-          </linearGradient>
-          <!-- סמן העכבר מהלוגו. הקצה שלו ב-0,0 -->
-          <symbol id="curMark" viewBox="-14 -1 16 21">
-            <path d="M0,0 L0,17 L-4.3,13.2 L-7,19 L-9.8,17.7 L-7,12.1 L-12.4,12.1 Z"
-                  fill="#fff" stroke="#15161C" stroke-width="1.4" stroke-linejoin="round"/>
-          </symbol>
-          <!-- הסמל מהלוגו: גלגל שיניים אדום עם מטרה במרכז -->
-          <symbol id="hitMark" viewBox="0 0 100 100">
-            <path fill="#E0262D" d="M86.63,44.79L95.88,46.63A46,46 0 0 1 95.88,53.37L86.63,55.21A37,37 0 0 1 84.33,63.80L91.41,70.02A46,46 0 0 1 88.05,75.86L79.12,72.83A37,37 0 0 1 72.83,79.12L75.86,88.05A46,46 0 0 1 70.02,91.41L63.80,84.33A37,37 0 0 1 55.21,86.63L53.37,95.88A46,46 0 0 1 46.63,95.88L44.79,86.63A37,37 0 0 1 36.20,84.33L29.98,91.41A46,46 0 0 1 24.14,88.05L27.17,79.12A37,37 0 0 1 20.88,72.83L11.95,75.86A46,46 0 0 1 8.59,70.02L15.67,63.80A37,37 0 0 1 13.37,55.21L4.12,53.37A46,46 0 0 1 4.12,46.63L13.37,44.79A37,37 0 0 1 15.67,36.20L8.59,29.98A46,46 0 0 1 11.95,24.14L20.88,27.17A37,37 0 0 1 27.17,20.88L24.14,11.95A46,46 0 0 1 29.98,8.59L36.20,15.67A37,37 0 0 1 44.79,13.37L46.63,4.12A46,46 0 0 1 53.37,4.12L55.21,13.37A37,37 0 0 1 63.80,15.67L70.02,8.59A46,46 0 0 1 75.86,11.95L72.83,20.88A37,37 0 0 1 79.12,27.17L88.05,24.14A46,46 0 0 1 91.41,29.98L84.33,36.20A37,37 0 0 1 86.63,44.79Z"/>
-            <g transform="translate(50 50)">
-              <circle r="20" fill="none" stroke="#fff" stroke-width="5.5"/>
-              <circle r="11" fill="none" stroke="#fff" stroke-width="5.5"/>
-              <circle r="3.6" fill="#fff"/>
-            </g>
-          </symbol>
-        </defs></svg>
-
-        <div class="flow__stage" id="flowStage">
-          <svg class="flow__svg" viewBox="0 0 360 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-            <path class="flow__track" d="M 284 38 C 284 90, 76 94, 76 146 C 76 198, 284 202, 284 254 C 284 306, 76 310, 76 362 C 76 406, 180 398, 180 436"/>
-            <path class="flow__prog" id="flowPath" d="M 284 38 C 284 90, 76 94, 76 146 C 76 198, 284 202, 284 254 C 284 306, 76 310, 76 362 C 76 406, 180 398, 180 436"/>
-          </svg>
-
-          <div class="flow__scale" aria-hidden="true"><div class="flow__cursor"><svg class="flow__cur"><use href="#curMark"/></svg></div></div>
-
-          <div class="flow__fin">
-            <span class="flow__mark" aria-hidden="true">
-              <span class="flow__pulse"></span>
-              <svg><use href="#hitMark"/></svg>
-            </span>
-            <b>קלענו לעסק שלך 🎯</b>
-            <span class="flow__sub">מערכת שמתאימה בדיוק לכם</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ==========================================================================
      פתרונות — שלוש דרכים לעבוד יחד
      ========================================================================== -->
-<section class="section section--soft" id="solutions">
+<section class="section section--tint" id="solutions">
   <div class="container">
 
     <div class="section-head reveal">
@@ -828,7 +859,8 @@
       <span class="newsletter-bar__eyebrow">ניוזלטר שבועי · בחינם</span>
       <p class="newsletter-bar__title" id="newsletter-title">סודות מהמקלדת</p>
       <p class="newsletter-bar__lead">
-        הטיפ השבועי שיחסוך לכם זמן בעסק, עצבים, או לפחות עוד חיפוש אחד בגוגל.
+        <strong>טיפ קליל פעם בשבוע, בשפה הכי פשוטה שיש.</strong><br>
+        שיחסוך לכם זמן בעסק, עצבים, או לפחות עוד חיפוש אחד בגוגל.
       </p>
       <p class="newsletter-bar__lead"><a class="newsletter-bar__all" href="tips.html">לכל הטיפים שכבר נשלחו</a></p>
     </div>
@@ -872,9 +904,9 @@
         <p class="footer__title">ניווט</p>
         <ul class="footer__list">
           <li><a href="#top">בית</a></li>
+          <li><a href="#about">קצת עלי</a></li>
           <li><a href="#work">פרויקטים</a></li>
           <li><a href="#mosdot">מוסדות</a></li>
-          <li><a href="#about">קצת עלי</a></li>
           <li><a href="#solutions">פתרונות</a></li>
           <li><a href="#testimonials">המלצות</a></li>
           <li><a href="#contact">צור קשר</a></li>
@@ -975,7 +1007,8 @@
   <span class="promo__eyebrow">ניוזלטר שבועי · בחינם</span>
   <p class="promo__title" id="promoTitle">סודות מהמקלדת</p>
   <p class="promo__lead" id="promoLead">
-    הטיפ השבועי שיחסוך לכם זמן בעסק, עצבים, או לפחות עוד חיפוש אחד בגוגל.
+    <strong>טיפ קליל פעם בשבוע, בשפה הכי פשוטה שיש.</strong><br>
+        שיחסוך לכם זמן בעסק, עצבים, או לפחות עוד חיפוש אחד בגוגל.
   </p>
 
   <!-- שלוש ההבטחות מדף ההרשמה, בקיצור: אייקון וכותרת בלבד, בלי משפט
@@ -996,7 +1029,7 @@
         <path d="m11.6 11.6 8 8M15.6 15.6l1.7-1.7M17.9 17.9l1.7-1.7" stroke="currentColor"/>
         <circle cx="8.4" cy="8.4" r="1.4" class="promo__perk-dot"/>
       </svg>
-      דברים ששווה לדעת
+      בשפה הכי פשוטה
     </li>
     <li>
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
