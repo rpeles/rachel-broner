@@ -5,7 +5,7 @@
   var msg   = document.getElementById('sheetMsg');
   if (!sheet || !msg) return;
 
-  var MIN = 80;   // אחוז הנוכחות שמתחתיו יוצאת התראה
+  var MIN = 80;   // אחוז הנוכחות שמתחתיו השורה מסומנת, והתלמידה נכנסת למייל של סוף הקורס
 
   function update(row) {
     var cells = row.querySelectorAll('.sheet__cell');
@@ -24,11 +24,10 @@
     cell.setAttribute('aria-pressed', String(cell.getAttribute('aria-pressed') !== 'true'));
 
     var row  = cell.closest('tr');
-    var name = row.querySelector('th').textContent;
     var low  = update(row) < MIN;
     msg.classList.toggle('is-alert', low);
     msg.textContent = low
-      ? name + ' ירדה מתחת ל-' + MIN + '%. המנהלת קיבלה מייל.'
+      ? 'הנוכחות נרשמה במערכת. בסיום הקורס המנהלת מקבלת מייל עם כל הבנות שלא עברו את ה-' + MIN + '%.'
       : 'נרשם. האחוזים והדוח התעדכנו לבד.';
   });
 })();

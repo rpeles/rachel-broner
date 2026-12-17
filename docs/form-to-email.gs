@@ -2,8 +2,8 @@
    קבלת פניות מהטופס ושליחתן במייל — Google Apps Script
 
    למה זה: הדף הוא סטטי (GitHub Pages) ואין לו שרת שיכול לשלוח מייל.
-   הסקריפט הזה הוא השרת הקטן שעושה את זה, הוא רץ בחשבון הגוגל שלך,
-   הוא חינמי, ואף שירות חיצוני לא רואה את הפניות של הלקוחות.
+   הסקריפט הזה הוא השרת הקטן שעושה את זה: הוא חינמי, רץ בחשבון הגוגל
+   שלך, ומעביר כל פנייה ל-CRM ולמייל שלך.
 
    --------------------------------------------------------------------------
    התקנה — פעם אחת, בערך חמש דקות:
@@ -88,6 +88,10 @@ function doPost(e) {
        למקרה שבוט שולח ישירות לכאן ועוקף את הדף. */
     if (d.company_website) return reply(true);
 
+    /* קודם ה-CRM, ורק אחר כך המייל: כך פנייה נשמרת גם כשנגמרה
+       מכסת המיילים היומית. כשל ב-CRM לא עוצר את המייל. */
+    const crm = sendToCrm(d);
+
     const lines = [
       'פנייה חדשה מהאתר',
       '',
@@ -108,9 +112,13 @@ function doPost(e) {
       'זמן:    ' + formatTime(d.submittedAt)
     );
 
+    if (crm.error) {
+      lines.unshift('שימו לב: הפנייה לא נכנסה ל-CRM (' + crm.error + '). צריך להוסיף אותה ידנית.', '');
+    }
+
     const opts = {
       to:      recipients(),
-      subject: 'פנייה מהאתר — ' + (d.fullName || 'ללא שם'),
+      subject: (crm.error ? 'לא נכנסה ל-CRM: ' : '') + 'פנייה מהאתר — ' + (d.fullName || 'ללא שם'),
       body:    lines.join('\n'),
       name:    FROM_NAME
     };
@@ -120,10 +128,13 @@ function doPost(e) {
        מעלות את הסיכוי שמסנני ספאם יתפסו את ההודעה. */
     if (isRealEmail(d.email)) opts.replyTo = d.email;
 
-    MailApp.sendEmail(opts);
-
-    /* אחרי המייל, ובנפרד ממנו: כשל ב-CRM לא מפיל את המייל */
-    sendToCrm(d);
+    try {
+      MailApp.sendEmail(opts);
+    } catch (mailErr) {
+      /* המייל נכשל (בדרך כלל מכסה שנגמרה), אבל הפנייה כבר שמורה ב-CRM */
+      if (!crm.saved) throw mailErr;
+      console.error('המייל לא נשלח, הפנייה נשמרה ב-CRM');
+    }
 
     return reply(true);
 
@@ -187,15 +198,17 @@ function testSend() {
    בלי שניהם — הפונקציה לא עושה כלום, והטופס ממשיך לשלוח מייל כרגיל.
 
    לא נשלחים כתובת העמוד וזמן השליחה (מזעור מידע). אם ה-CRM נכשל,
-   נשלח מייל התראה — והפנייה עצמה כבר במייל הרגיל.
+   זה נכתב בנושא ובראש המייל של אותה פנייה.
+
+   מחזיר: {saved: true} נשמר · {error: '...'} נכשל · {} לא מוגדר
    -------------------------------------------------------------------------- */
 function sendToCrm(d) {
-  const props = PropertiesService.getScriptProperties();
-  const url = props.getProperty('CRM_URL');
-  const token = props.getProperty('CRM_TOKEN');
-  if (!url || !token) return;
-
   try {
+    const props = PropertiesService.getScriptProperties();
+    const url = props.getProperty('CRM_URL');
+    const token = props.getProperty('CRM_TOKEN');
+    if (!url || !token) return {};
+
     const res = UrlFetchApp.fetch(url, {
       method: 'post',
       contentType: 'application/json',
@@ -212,16 +225,10 @@ function sendToCrm(d) {
         utm_campaign: d.utm_campaign
       })
     });
-    if (res.getResponseCode() !== 200) throw new Error('CRM ' + res.getResponseCode());
+    if (res.getResponseCode() !== 200) return { error: 'קוד ' + res.getResponseCode() };
+    return { saved: true };
   } catch (err) {
-    try {
-      MailApp.sendEmail({
-        to: recipients(),
-        subject: 'הפנייה לא נכנסה ל-CRM',
-        body: 'הפנייה נשלחה במייל, אבל לא נכנסה ל-CRM (' + err + ').\nצריך להוסיף אותה ידנית.',
-        name: FROM_NAME
-      });
-    } catch (ignored) {}
+    return { error: 'אין חיבור' };
   }
 }
 
