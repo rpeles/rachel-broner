@@ -690,6 +690,14 @@
   color: var(--c-ink);
 }
 .about__signature span { color: var(--c-ink-3); }
+/* ההזמנה לשיחה: קו דק מפריד אותה מהסיפור */
+.about__offer {
+  margin-top: var(--sp-6);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--c-line);
+}
+.about__offer strong { color: var(--c-ink); }
+.about__offer .btn { margin-top: var(--sp-5); }
 
 /* ==========================================================================
    מסע העבודה — הסמן נוסע במסלול מתפתל בין תחנות של גלגלי שיניים
