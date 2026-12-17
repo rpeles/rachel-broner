@@ -616,10 +616,17 @@ body.is-locked .wa-fab {
   color: var(--c-ink-2);
 }
 
-/* במובייל הכפתור נפרס לרוחב — יעד מגע גדול, בלי לחפש אותו בצד */
-.newsletter-bar__cta { flex: none; }
+/* שדה ההרשמה. במובייל הכפתור יורד לשורה משלו, לכל הרוחב. */
+.news-form { flex: 1 1 340px; max-width: 440px; }
+.news-form__row { display: flex; gap: var(--sp-2); }
+.news-form .input { flex: 1; min-width: 0; background: #FFFFFF; text-align: left; }
+.news-form .btn { flex: none; }
+.news-form__note { margin-top: var(--sp-2); font-size: var(--fs-xs); line-height: 1.6; color: var(--c-ink-2); }
+.news-form.is-done .news-form__row, .news-form.is-done .news-form__note { display: none; }
+.news-form.is-done .form__status { margin-top: 0; }
 @media (max-width: 620px) {
-  .newsletter-bar__cta { width: 100%; }
+  .news-form { flex-basis: 100%; max-width: none; }
+  .news-form__row { flex-direction: column; }
 }
 
 /* ==========================================================================

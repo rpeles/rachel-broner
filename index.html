@@ -812,8 +812,9 @@
 
 <!-- ==========================================================================
      ניוזלטר — רצועה דקה, לא סקשן מלא.
-     ההרשמה עצמה יושבת ב-news.rachelbroner.co.il (אפליקציה נפרדת);
-     כאן רק ההזמנה והקישור אליה. הטקסטים זהים לאלה שבדף ההרשמה.
+     השדה שולח ל-news.rachelbroner.co.il (אפליקציה נפרדת), ומשם יוצא מייל
+     אישור. בלי JS הטופס פשוט פותח את דף ההרשמה, ולכן לשדה אין name.
+     הטקסטים זהים לאלה שבדף ההרשמה.
      ========================================================================== -->
 <aside class="newsletter-bar reveal" id="news" aria-labelledby="newsletter-title">
   <div class="container newsletter-bar__inner">
@@ -827,15 +828,21 @@
       <span class="newsletter-bar__eyebrow">ניוזלטר שבועי · בחינם</span>
       <p class="newsletter-bar__title" id="newsletter-title">סודות מהמקלדת</p>
       <p class="newsletter-bar__lead">
-        הטיפ השבועי שיחסוך לכם זמן, עצבים, או לפחות עוד חיפוש אחד בגוגל.
+        הטיפ השבועי שיחסוך לכם זמן בעסק, עצבים, או לפחות עוד חיפוש אחד בגוגל.
       </p>
       <p class="newsletter-bar__lead"><a class="newsletter-bar__all" href="tips.html">לכל הטיפים שכבר נשלחו</a></p>
     </div>
 
-    <a class="btn btn--primary newsletter-bar__cta"
-       href="https://news.rachelbroner.co.il/" target="_blank" rel="noopener">
-      אני בפנים
-    </a>
+    <form class="news-form" id="newsForm" action="https://news.rachelbroner.co.il/" method="get">
+      <div class="news-form__row">
+        <label class="visually-hidden" for="newsEmail">כתובת מייל להרשמה לניוזלטר</label>
+        <input class="input" type="email" id="newsEmail" dir="ltr" placeholder="your@email.com"
+               autocomplete="email" maxlength="254" aria-describedby="newsNote" required>
+        <button class="btn btn--primary" type="submit" id="newsBtn">אני בפנים</button>
+      </div>
+      <p class="news-form__note" id="newsNote">בלי ספאם. טיפ אחד בשבוע, ואפשר להסיר את עצמכם בלחיצה בכל מייל.</p>
+      <div class="form__status" id="newsStatus" role="status" aria-live="polite"></div>
+    </form>
 
   </div>
 </aside>
@@ -918,7 +925,7 @@
      שימו לב שהם חייבים להישאר אחים זה של זה — ראו את ההערה בבועה. -->
 <aside class="shortcuts" aria-label="קיצורי דרך ליצירת קשר">
 
-<!-- CTA דביק במובייל. המייל בבועה הצפה שמתחת. -->
+<!-- CTA דביק במובייל. הוואטסאפ בבועה הצפה שמתחת. -->
 <div class="sticky-cta" id="stickyCta">
   <a class="btn btn--primary" href="#contact">בואו נדבר</a>
 </div>
@@ -968,7 +975,7 @@
   <span class="promo__eyebrow">ניוזלטר שבועי · בחינם</span>
   <p class="promo__title" id="promoTitle">סודות מהמקלדת</p>
   <p class="promo__lead" id="promoLead">
-    הטיפ השבועי שיחסוך לכם זמן, עצבים, או לפחות עוד חיפוש אחד בגוגל.
+    הטיפ השבועי שיחסוך לכם זמן בעסק, עצבים, או לפחות עוד חיפוש אחד בגוגל.
   </p>
 
   <!-- שלוש ההבטחות מדף ההרשמה, בקיצור: אייקון וכותרת בלבד, בלי משפט

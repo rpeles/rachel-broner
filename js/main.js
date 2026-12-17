@@ -454,6 +454,51 @@
   }
 
   /* ======================================================================
+     הרשמה לניוזלטר מהרצועה
+     השרת מחזיר תשובה אמיתית (CORS פתוח לאתר הזה), כך שהודעת ההצלחה
+     מוצגת רק כשהבקשה באמת התקבלה. הניוזלטר חסום או נפל — קישור לדף ההרשמה.
+     ====================================================================== */
+  var newsForm = $('#newsForm');
+  if (newsForm && window.fetch) {
+    newsForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = $('#newsBtn'), box = $('#newsStatus'), label = btn.textContent;
+
+      function show(ok, text) {
+        box.className = 'form__status is-shown ' + (ok ? 'is-ok' : 'is-error');
+        box.textContent = text;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'רק רגע…';
+      box.className = 'form__status';
+
+      fetch(newsForm.action + 'api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: $('#newsEmail').value.trim() })
+      }).then(function (res) {
+        return res.json().then(function (data) { return { ok: res.ok, error: data.error }; });
+      }).then(function (r) {
+        if (!r.ok) { show(false, r.error || 'משהו השתבש, נסו שוב.'); return; }
+        newsForm.classList.add('is-done');
+        show(true, 'כמעט סיימנו. שלחנו לכם מייל, ולחיצה על הקישור שבו משלימה את ההרשמה. לא רואים? כדאי להציץ גם בספאם.');
+        try { localStorage.setItem('promoNewsletter', JSON.stringify({ joined: true })); } catch (err) {}
+        track('news_join');
+      }).catch(function () {
+        show(false, 'ההרשמה לא עברה. אפשר להירשם גם ');
+        var a = document.createElement('a');
+        a.href = newsForm.action;
+        a.textContent = 'בדף ההרשמה';
+        box.appendChild(a);
+      }).then(function () {
+        btn.disabled = false;
+        btn.textContent = label;
+      });
+    });
+  }
+
+  /* ======================================================================
      חלון קופץ — הזמנה לניוזלטר
      נפתח פעם אחת, אחרי כמה שניות בדף. מי שסגר לא יראה אותו שוב חודש,
      ומי שלחץ "אני בפנים" לא יראה אותו יותר בכלל.
@@ -492,6 +537,8 @@
     }
 
     function open() {
+      var now = load();
+      if (now && now.joined) return;   // נרשמו בינתיים בשדה שברצועה
       if (isBusy()) { setTimeout(open, 5000); return; }
       promo.showModal();
       document.body.classList.add('is-locked');
