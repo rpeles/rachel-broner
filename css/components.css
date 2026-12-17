@@ -304,11 +304,12 @@ body.is-locked { overflow: hidden; }
 @media (min-width: 1100px) { .sticky-cta { display: none; } }
 
 /* ==========================================================================
-   בועת מייל צפה — קיימת בכל גודל מסך ובכל מקום בדף.
-   מייל ולא וואטסאפ: רוב הלקוחות מתקשרים במייל (15.12.2026).
+   בועת וואטסאפ צפה — קיימת בכל גודל מסך ובכל מקום בדף.
+   הירוק הוא הירוק הרשמי של וואטסאפ ולא האדום של האתר, כי כאן הזיהוי
+   המיידי חשוב יותר מהתאמה לפלטה.
    ========================================================================== */
 
-.mail-fab {
+.wa-fab {
   position: fixed;
   inset-block-end: calc(var(--sp-5) + env(safe-area-inset-bottom));
   inset-inline-end: var(--gutter);   /* בעברית: הפינה השמאלית התחתונה */
@@ -316,7 +317,7 @@ body.is-locked { overflow: hidden; }
   width: 56px;                       /* מעל המינימום של 44×44 לשטח מגע */
   height: 56px;
   border-radius: 50%;
-  background: var(--c-accent);
+  background: #25D366;
   color: #fff;
   /* טבעת לבנה דקה שמפרידה את הבועה מהרקע בכל מצב גלילה */
   border: 2px solid #FFFFFF;
@@ -325,10 +326,10 @@ body.is-locked { overflow: hidden; }
   place-items: center;
   transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
-.mail-fab svg { width: 30px; height: 30px; }
-.mail-fab:hover { box-shadow: var(--shadow-btn-hover); }
+.wa-fab svg { width: 30px; height: 30px; }
+.wa-fab:hover { box-shadow: var(--shadow-btn-hover); }
 
-.mail-fab:hover { transform: translateY(-2px) scale(1.04); }
+.wa-fab:hover { transform: translateY(-2px) scale(1.04); }
 
 /* כשהסרגל הדביק נגלה, הבועה עולה מעליו במקום להתיישב עליו.
    עובד בזכות סדר ה-DOM — הבועה מגיעה אחרי הסרגל — ובלי JS.
@@ -337,12 +338,12 @@ body.is-locked { overflow: hidden; }
    display:none, אבל ה-JS ממשיך להחליף עליו את is-visible — בלי התיחום
    הזה הבועה הייתה קופצת 68px למעלה בדסקטופ בשביל סרגל שלא קיים. */
 @media (max-width: 1099px) {
-  .sticky-cta.is-visible ~ .mail-fab { transform: translateY(-68px); }
-  .sticky-cta.is-visible ~ .mail-fab:hover { transform: translateY(-70px) scale(1.04); }
+  .sticky-cta.is-visible ~ .wa-fab { transform: translateY(-68px); }
+  .sticky-cta.is-visible ~ .wa-fab:hover { transform: translateY(-70px) scale(1.04); }
 }
 
 /* נעלמת כשתפריט המובייל או הלייטבוקס פתוחים — שניהם מציבים body.is-locked */
-body.is-locked .mail-fab {
+body.is-locked .wa-fab {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;

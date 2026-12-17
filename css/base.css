@@ -143,20 +143,18 @@ button, input, select, textarea { font: inherit; color: inherit; }
    זוג משולב בשולי האזור, חצי מחוץ לדף, כדי שלא יישב מאחורי טקסט.
    החיתוך בשכבה ולא בסקשן: overflow על הסקשן היה מבטל את ה-sticky שביצירת קשר.
    ========================================================================== */
-.bg-gears { position: absolute; inset: 0; overflow: hidden; pointer-events: none; color: rgba(24, 34, 61, .055); }
-.section--navy .bg-gears { color: rgba(255, 255, 255, .05); }
+.bg-gears { position: absolute; inset: 0; overflow: hidden; pointer-events: none; color: rgba(24, 34, 61, .085); }
+.section--navy .bg-gears { color: rgba(255, 255, 255, .075); }
 .bg-gears svg { position: absolute; width: clamp(260px, 38vw, 560px); }
 .bg-gears--start svg { inset-inline-start: 0; bottom: -60px; transform: translateX(34%) scaleX(-1); }
 .bg-gears--end svg   { inset-inline-end: 0; top: -40px; transform: translateX(-30%); }
 .bg-gears__gear {
   fill: currentColor;
   transform-origin: 0 0;
-  animation: gear-spin var(--spin) linear infinite;   /* gear-spin מוגדר ב-sections.css */
+  /* מסתובבים רק כשגוללים: main.js מעדכן את --turn. --ratio שומר על השילוב בין השיניים */
+  transform: rotate(calc(var(--turn, 0deg) * var(--ratio, 1)));
 }
-.bg-gears__gear--rev { animation-direction: reverse; }
 .bg-gears + .container { position: relative; }
-@media (prefers-reduced-motion: reduce) { .bg-gears__gear { animation: none; } }
-.no-motion .bg-gears__gear { animation: none; }
 
 /* ==========================================================================
    כותרות סקשן

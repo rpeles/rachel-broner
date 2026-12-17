@@ -34,8 +34,8 @@
     return 'https://wa.me/' + (CFG.phoneIntl || '') + '?text=' + encodeURIComponent(text || '');
   }
 
-  /* קישור הוואטסאפ שבפוטר מסומן ב-data-wa. הכתובת כתובה מלאה גם ב-HTML
-     עצמו, כדי שהוא יעבוד גם אם הקובץ הזה נכשל בטעינה; כאן רק מיישרים אותו לקונפיג. */
+  /* קישורי הוואטסאפ (הבועה הצפה והפוטר) מסומנים ב-data-wa. הכתובת כתובה מלאה גם ב-HTML
+     עצמו, כדי שהם יעבדו גם אם הקובץ הזה נכשל בטעינה; כאן רק מיישרים אותם לקונפיג. */
   $$('[data-wa]').forEach(function (el) {
     el.href = buildWhatsappUrl(CFG.whatsappGreeting);
   });
@@ -171,6 +171,27 @@
     stickyCta.classList.toggle('is-visible', pastHero && !inFreeZone);
   }
 
+  /* גלגלי הרקע מסתובבים עם הגלילה, וממשיכים רגע קצר אחרי שעוצרים.
+     "עצירת תנועה" או העדפת המערכת לפחות תנועה — הם עומדים במקום. */
+  var bgGears = $$('.bg-gears');
+  var gearTurn = window.scrollY, gearFrame = 0;
+
+  function turnGears() {
+    var gap = window.scrollY - gearTurn;
+    gearTurn = Math.abs(gap) < .5 ? window.scrollY : gearTurn + gap * .12;
+    bgGears.forEach(function (el) {
+      el.style.setProperty('--turn', (gearTurn * .12).toFixed(2) + 'deg');
+    });
+    gearFrame = gearTurn === window.scrollY ? 0 : requestAnimationFrame(turnGears);
+  }
+
+  function onGearScroll() {
+    if (gearFrame || document.documentElement.classList.contains('no-motion') ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    gearFrame = requestAnimationFrame(turnGears);
+  }
+
+  if (bgGears.length) window.addEventListener('scroll', onGearScroll, { passive: true });
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', updateStickyCta);
   onScroll();
