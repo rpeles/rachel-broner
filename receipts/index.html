@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nothing on this page may load from or send to another site: the receipts stay in this browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>המזכירה האישית שלך לקבלות | רחל ברונר</title>
+<meta name="description" content="מזכירה לך פעם בחודש, מוצאת איתך את הקבלות, רואה מה חסר וכותבת את המייל לרואה החשבון.">
+<link rel="canonical" href="https://rachelbroner.co.il/receipts/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="המזכירה האישית שלך לקבלות">
+<meta property="og:description" content="מזכירה לך פעם בחודש, מוצאת איתך את הקבלות, רואה מה חסר וכותבת את המייל לרואה החשבון.">
+<meta property="og:url" content="https://rachelbroner.co.il/receipts/">
+<meta property="og:image" content="https://rachelbroner.co.il/receipts/share.png">
+<meta name="theme-color" content="#16213E">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <div class="top__text">
+      <h1>המזכירה האישית שלך לקבלות</h1>
+      <p class="top__lead">מזכירה לך פעם בחודש, מוצאת איתך את הקבלות, רואה מה חסר וכותבת את המייל לרואה החשבון.</p>
+      <p class="top__calm">אי אפשר לקלקל כאן כלום. מה שתרשמי ומה שתצרפי נשמר רק בדפדפן הזה, במחשב שלך.</p>
+      <button type="button" class="btn btn--light" id="demoBtn">להראות לי דוגמה מלאה</button>
+    </div>
+    <div class="top__slip" aria-hidden="true">
+      <div class="slip slip--full">
+        <div class="slip__paper">
+          <p class="slip__month">מרץ</p>
+          <p class="slip__line"><span>טלפון</span><b>✓</b></p>
+          <p class="slip__line"><span>אינטרנט</span><b>✓</b></p>
+          <p class="slip__line"><span>שכירות</span><b>✓</b></p>
+          <p class="slip__line"><span>ביטוח</span><b>✓</b></p>
+        </div>
+        <span class="stamp">הכול כאן</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="demo" id="demoBar" hidden>
+  <div class="wrap demo__in">
+    <p>זו דוגמה עם נתונים מומצאים. אפשר ללחוץ על הכול.</p>
+    <button type="button" class="btn btn--small" id="demoExit">להתחיל את הלוח שלי</button>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <div class="year" role="group" aria-label="בחירת שנה">
+    <button type="button" class="btn btn--small btn--line" id="yPrev">שנה קודמת</button>
+    <p class="year__now" aria-live="polite">הלוח של <span id="yNow">2026</span></p>
+    <button type="button" class="btn btn--small btn--line" id="yNext">שנה הבאה</button>
+  </div>
+
+  <section class="step" aria-labelledby="h1s">
+    <h2 id="h1s"><span class="num">1</span>על מה את משלמת באופן קבוע?</h2>
+    <p class="hint">לחצי על מה שמתאים לעסק שלך. אלה הקבלות שצריכות להגיע שוב ושוב, ולכן קל לשכוח אחת.</p>
+    <div class="chips" id="chips"></div>
+    <form class="add" id="addForm">
+      <label for="addName">משהו אחר:</label>
+      <input id="addName" type="text" maxlength="40" placeholder="למשל: חניה" autocomplete="off">
+      <button type="submit" class="btn btn--small">להוסיף</button>
+    </form>
+    <div id="rows" class="rows"></div>
+  </section>
+
+  <section class="step" aria-labelledby="h2s">
+    <h2 id="h2s"><span class="num">2</span><span>מה כבר יש מ-<span data-y></span>?</span></h2>
+
+    <div class="how" role="group" aria-label="איך נוח לך לסמן?">
+      <button type="button" class="how__b" data-mode="self"><b>מסמנת לבד</b><span>פשוט ללחוץ, בלי AI</span></button>
+      <button type="button" class="how__b" data-mode="ai"><b>עם AI</b><span>הקבלות נקראות, והלוח מתמלא</span></button>
+    </div>
+
+    <div id="selfHelp" class="panel">
+      <ol class="plain">
+        <li>בחרי חודש, ולחצי בו על <b>לחפש בג'ימייל</b>. הקבלות של אותו חודש ייפתחו בלשונית חדשה.</li>
+        <li>בג'ימייל, סמני את הריבוע ליד כל מייל שהוא באמת קבלה.</li>
+        <li>למעלה, לחצי על שלוש הנקודות <b>⋮</b> ובחרי <b>העברה כקובץ מצורף</b>. כל הקבלות שסימנת נכנסות למייל אחד. שלחי אותו לרואה החשבון.</li>
+        <li>חזרי ללשונית של הלוח. באותו חודש, לחצי על המשבצת של כל מה ששלחת, למשל <b data-ex></b>. יופיע בה ✓.</li>
+        <li>לא הייתה הוצאה כזאת באותו חודש? לחצי על המשבצת פעמיים. יופיע בה קו, והיא לא תיחשב חסרה.</li>
+      </ol>
+      <p class="note"><b>לפני הפעם הראשונה:</b> כל קבלה מגיעה כקובץ מייל (eml). כדאי לשלוח חודש אחד ולשאול את רואה החשבון אם נוח לו ככה.</p>
+      <p class="note">החיפוש מוצא מיילים שכתוב בנושא שלהם "קבלה" או "חשבונית". הוא לא תופס הכול, ולפעמים מביא גם מיילים שאינם קבלות.</p>
+      <details class="more">
+        <summary>הקבלה היא קובץ במחשב, או רק קישור בתוך המייל</summary>
+        <p>קישור: הורידי את הקבלה למחשב. אחר כך, בחודש המתאים בלוח, לחצי על האטב <span class="clip__i clip__i--text" role="img" aria-label="סמל אטב"></span> ובחרי את הקובץ. בשלב 4 מורידים את כל מה שצירפת בקובץ אחד.</p>
+      </details>
+      <details class="more">
+        <summary>מעדיפה לאסוף בדרייב</summary>
+        <p>פתחי שם תיקייה אחת לשנה. בג'ימייל, עמדי עם העכבר על הקובץ המצורף, לחצי על סמל הדרייב (משולש עם פלוס) ובחרי את התיקייה. בלוח מסמנים רק ✓, ובשלב 4 מדביקים את הקישור לתיקייה.</p>
+      </details>
+    </div>
+
+    <div id="aiHelp" class="panel" hidden>
+      <ol class="plain">
+        <li>העתיקי את ההוראה הזאת:
+          <textarea id="prompt" class="code" readonly rows="9" aria-label="ההוראה ל-AI"></textarea>
+          <button type="button" class="btn btn--small" data-copy="prompt">להעתיק את ההוראה</button>
+        </li>
+        <li>פתחי את ה-AI שלך (ChatGPT, Claude, Gemini או אחר), הדביקי, וצרפי את הקבלות. יש הרבה? עדיף לצרף 10 בכל פעם.</li>
+        <li>העתיקי את התשובה והדביקי אותה כאן:
+          <textarea id="paste" rows="5" aria-label="התשובה מה-AI" placeholder="להדביק כאן"></textarea>
+          <button type="button" class="btn" id="fillBtn">למלא את הלוח</button>
+          <p id="fillMsg" class="msg" role="status"></p>
+        </li>
+        <li>בחרי מהמחשב את אותם קבצים. כל קבלה תיכנס לבד לחודש שלה.
+          <span class="pick"><input type="file" id="bulk" multiple accept=".pdf,image/*"><label class="btn" for="bulk">לבחור את הקבצים</label></span>
+          <p id="bulkMsg" class="msg" role="status"></p>
+        </li>
+      </ol>
+      <p class="note note--warn"><b>לפני שמעלים:</b> לא להעלות קבלות שיש בהן תעודת זהות, פרטים של לקוחות או מידע רפואי. ואחרי שהלוח מתמלא, לעבור על הסכומים. AI טועה לפעמים.</p>
+      <div id="list"></div>
+    </div>
+
+    <p class="paper-tip"><b>קבלה מנייר?</b> צלמי או סרקי אותה ושלחי לעצמך במייל, עם הנושא "קבלה". גם היא תופיע בחיפוש, בחודש שבו שלחת.</p>
+
+    <p class="note note--warn" id="noRows"><b>עוד אין מה לסמן.</b> קודם בחרי בשלב 1 על מה את משלמת, והשמות יופיעו כאן בכל חודש.</p>
+    <ul class="months" id="months"></ul>
+  </section>
+
+  <section class="step" aria-labelledby="h3s">
+    <h2 id="h3s"><span class="num">3</span><span>מה חסר מ-<span data-y></span>?</span></h2>
+    <div id="missing" aria-live="polite"></div>
+  </section>
+
+  <section class="step" aria-labelledby="h4s">
+    <h2 id="h4s"><span class="num">4</span>שולחות לרואה החשבון</h2>
+    <p class="hint" id="zipText"></p>
+    <button type="button" class="btn zip" id="zipBtn">להוריד את כל הקבלות בקובץ אחד</button>
+    <p id="zipMsg" class="msg" role="status"></p>
+    <div id="fileList"></div>
+    <div class="drive">
+      <label for="drive"><b>הקבלות בדרייב?</b> הדביקי כאן את הקישור לתיקייה, והוא ייכנס למייל:</label>
+      <input type="url" id="drive" dir="ltr" autocomplete="off" placeholder="https://drive.google.com/...">
+      <p id="driveMsg" class="msg" role="status"></p>
+      <p class="note">בדרייב, לחצי על "שיתוף" והוסיפי רק את המייל של רואה החשבון. לא לבחור "כל מי שיש לו את הקישור".</p>
+    </div>
+    <p class="hint mail-hint" id="mailHint"></p>
+    <textarea id="mail" class="code" readonly rows="8" aria-label="המייל לרואה החשבון"></textarea>
+    <div class="row-btns">
+      <button type="button" class="btn" data-copy="mail">להעתיק את המייל</button>
+      <button type="button" class="btn btn--line" id="printBtn">להדפיס את הלוח</button>
+    </div>
+    <p class="note">הקבצים שמורים רק בדפדפן הזה. כדאי להוריד אותם בסוף כל פעם, ובמחשב משותף גם למחוק (הכפתור למטה).</p>
+  </section>
+
+  <section class="step" aria-labelledby="h6s">
+    <h2 id="h6s"><span class="num">5</span>להזכיר לך כל חודש?</h2>
+    <p class="hint">ביום ראשון הראשון של כל חודש, כמה דקות לקבלות של החודש שנגמר. לחיצה אחת פותחת את היומן של גוגל עם תזכורת מוכנה. נשאר ללחוץ שם על "שמירה".</p>
+    <a class="btn zip" id="cal" target="_blank" rel="noopener">להוסיף תזכורת ליומן</a>
+  </section>
+
+  <section class="me" aria-labelledby="h5s">
+    <div>
+      <h2 id="h5s">קבלות הן רק דבר אחד. מה עוד חוזר אצלך כל חודש?</h2>
+      <p>אני רחל ברונר, מפתחת מערכות לעסקים ולמוסדות. אם העסק גדל והעבודה המשרדית גדלה איתו, נעשה שיחת היכרות קצרה בלי תשלום ונראה מה אפשר להוריד ממך.</p>
+      <p class="me__contact"><a href="tel:+972533597303" dir="ltr">053-359-7303</a> <a href="mailto:rachel@rachelbroner.co.il" dir="ltr">rachel@rachelbroner.co.il</a></p>
+    </div>
+    <div class="me__news">
+      <p><b>סודות מהמקלדת:</b> פעם בשבוע, טיפ קצר שחוסך זמן במחשב.</p>
+      <a class="btn" href="https://news.rachelbroner.co.il" target="_blank" rel="noopener">לקבל את הטיפ במייל</a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <a href="https://rachelbroner.co.il/"><img src="logo-name.png" alt="רחל ברונר, לאתר" width="206" height="27"></a>
+    <p>נתקעת? כתבי לי באיזה שלב: <a href="mailto:rachel@rachelbroner.co.il" dir="ltr">rachel@rachelbroner.co.il</a></p>
+    <p id="wipeBox"><button type="button" class="link" id="wipe">למחוק את כל מה שרשמתי</button></p>
+  </footer>
+</main>
+
+<input type="file" id="pick" multiple accept=".pdf,image/*" hidden>
+<div class="toast" id="toast" role="status"></div>
+<div class="print" id="print"></div>
+<script src="board.js"></script>
+</body>
+</html>
