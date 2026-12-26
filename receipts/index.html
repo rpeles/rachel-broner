@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Nothing on this page may load from or send to another site: the receipts stay in this browser.
+<!-- Nothing on this page may load from or send to another site, and the page stores nothing: the receipts stay in the visitor's own Gmail.
      Inline styles are allowed because content filters (Etrog, NetFree) inject their own script that sets them. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>המזכירה האישית שלך לקבלות | רחל ברונר</title>
-<meta name="description" content="מזכירה לך פעם בחודש, מוצאת איתך את הקבלות, רואה מה חסר וכותבת את המייל לרואה החשבון.">
+<meta name="description" content="חמישה שלבים קצרים בג'ימייל, ומשם כל קבלה נכנסת לבד לתווית אחת. פעם בחודש תזכורת, ושלוש דקות של שליחה לרואה החשבון.">
 <link rel="canonical" href="https://rachelbroner.co.il/receipts/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:title" content="המזכירה האישית שלך לקבלות">
-<meta property="og:description" content="מזכירה לך פעם בחודש, מוצאת איתך את הקבלות, רואה מה חסר וכותבת את המייל לרואה החשבון.">
+<meta property="og:description" content="חמישה שלבים קצרים בג'ימייל, ומשם כל קבלה נכנסת לבד לתווית אחת. פעם בחודש תזכורת, ושלוש דקות של שליחה לרואה החשבון.">
 <meta property="og:url" content="https://rachelbroner.co.il/receipts/">
 <meta property="og:image" content="https://rachelbroner.co.il/receipts/share.png">
 <meta name="theme-color" content="#16213E">
@@ -23,13 +23,21 @@
 </head>
 <body>
 
+<svg class="defs" aria-hidden="true" focusable="false">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20 12.5 12.5 20a1.4 1.4 0 0 1-2 0L3.6 13.1a2 2 0 0 1-.6-1.4V4.5A1.5 1.5 0 0 1 4.5 3h7.2a2 2 0 0 1 1.4.6l6.9 6.9a1.4 1.4 0 0 1 0 2z"/><circle cx="8" cy="8" r="1.6"/></symbol>
+  <symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 7h11M19 7h2M3 17h3M11 17h10"/><circle cx="16.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="19" r="1.3"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+</svg>
+
 <header class="top">
   <div class="wrap top__in">
     <div class="top__text">
+      <a class="by" href="https://rachelbroner.co.il/"><span>מתנה מאת</span><img src="logo-name-light.png" alt="רחל ברונר" width="206" height="27"></a>
       <h1>המזכירה האישית שלך לקבלות</h1>
-      <p class="top__lead">מזכירה לך פעם בחודש, מוצאת איתך את הקבלות, רואה מה חסר וכותבת את המייל לרואה החשבון.</p>
-      <p class="top__calm">אי אפשר לקלקל כאן כלום. מה שתרשמי ומה שתצרפי נשמר רק בדפדפן הזה, במחשב שלך.</p>
-      <button type="button" class="btn btn--light" id="demoBtn">להראות לי דוגמה מלאה</button>
+      <p class="top__lead">חמישה שלבים קצרים בג'ימייל, ומשם כל קבלה נכנסת לבד לתווית אחת. פעם בחודש תזכורת ביומן, ושלוש דקות של שליחה לרואה החשבון.</p>
+      <p class="top__calm">האתר הזה לא שומר ולא רואה כלום. הקבלות נשארות בג'ימייל שלך, ואחרי ההגדרה לא צריך לחזור לכאן.</p>
     </div>
     <div class="top__slip" aria-hidden="true">
       <div class="slip slip--full">
@@ -46,120 +54,241 @@
   </div>
 </header>
 
-<div class="demo" id="demoBar" hidden>
-  <div class="wrap demo__in">
-    <p>זו דוגמה עם נתונים מומצאים. אפשר ללחוץ על הכול.</p>
-    <button type="button" class="btn btn--small" id="demoExit">להתחיל את הלוח שלי</button>
-  </div>
+<main>
+<div class="wrap">
+
+  <section class="wiz" id="wiz" aria-label="ההגדרה, בחמישה שלבים">
+
+    <nav class="track" aria-label="ההתקדמות שלך">
+      <div class="track__paper">
+        <p class="track__title"><span>ההגדרה שלך</span><span id="count" aria-live="polite">שלב 1 מתוך 5</span></p>
+        <ol class="track__list">
+          <li><button type="button" class="cell" data-go="1"><span class="cell__box">1</span><span class="cell__name">מה מגיע</span></button></li>
+          <li><button type="button" class="cell" data-go="2"><span class="cell__box">2</span><span class="cell__name">תוויות</span></button></li>
+          <li><button type="button" class="cell" data-go="3"><span class="cell__box">3</span><span class="cell__name">מסנן</span></button></li>
+          <li><button type="button" class="cell" data-go="4"><span class="cell__box">4</span><span class="cell__name">תזכורת</span></button></li>
+          <li><button type="button" class="cell" data-go="5"><span class="cell__box">5</span><span class="cell__name">ניסיון</span></button></li>
+        </ol>
+      </div>
+      <span class="stamp track__stamp" id="trackStamp" hidden>המזכירה מוכנה</span>
+    </nav>
+
+    <section class="stage" data-step="1" aria-labelledby="st1">
+      <div class="stage__head">
+        <h2 id="st1" tabindex="-1">מה צריך להגיע אצלך כל חודש?</h2>
+        <p class="stage__time">בערך דקה</p>
+      </div>
+      <p class="hint">לחצי על מה שמשלמים אצלך באופן קבוע. הרשימה תיכנס לתזכורת החודשית, כדי שתראי מיד אם משהו חסר.</p>
+      <div class="chips" id="chips" role="group" aria-label="מה צריך להגיע כל חודש"></div>
+      <form class="add" id="addForm">
+        <label for="addName">משהו אחר:</label>
+        <input id="addName" type="text" maxlength="40" placeholder="למשל: חניה" autocomplete="off">
+        <button type="submit" class="btn btn--small btn--line">להוסיף</button>
+      </form>
+      <div class="stage__nav"><button type="button" class="btn" data-next>בחרתי, לשלב הבא</button></div>
+    </section>
+
+    <section class="stage" data-step="2" aria-labelledby="st2">
+      <div class="stage__head">
+        <h2 id="st2" tabindex="-1">שתי תוויות בג'ימייל</h2>
+        <p class="stage__time">בערך דקה</p>
+      </div>
+      <div class="stage__body">
+        <div>
+          <p class="hint">תווית היא כמו תיקייה. ב"קבלות" יתאספו כל הקבלות, וב"נשלחה" תסמני מה כבר שלחת לרואה החשבון.</p>
+          <ol class="plain">
+            <li>פתחי את ג'ימייל במחשב. בצד, ליד המילה <b>תוויות</b>, לחצי על הפלוס.</li>
+            <li>כתבי <b>קבלות</b> ולחצי <b>אישור</b>.</li>
+            <li>עוד פעם על הפלוס, והפעם כתבי <b>נשלחה</b>.</li>
+          </ol>
+        </div>
+        <figure class="shot" aria-hidden="true">
+          <div class="scr scr--side">
+            <p class="side__row"><i class="bar"></i></p>
+            <p class="side__row"><i class="bar bar--s"></i></p>
+            <p class="side__head"><span>תוויות</span><span class="hot"><b class="badge">1</b><svg class="i"><use href="#i-plus"/></svg></span></p>
+            <p class="side__row side__new"><svg class="i"><use href="#i-tag"/></svg>קבלות</p>
+            <p class="side__row side__new"><svg class="i"><use href="#i-tag"/></svg>נשלחה</p>
+          </div>
+          <figcaption>ככה ייראה הצד של ג'ימייל</figcaption>
+        </figure>
+      </div>
+      <div class="stage__nav"><button type="button" class="btn" data-next>יצרתי את שתיהן</button><button type="button" class="link" data-back>חזרה</button></div>
+    </section>
+
+    <section class="stage" data-step="3" aria-labelledby="st3">
+      <div class="stage__head">
+        <h2 id="st3" tabindex="-1">מסנן שאוסף את הקבלות לבד</h2>
+        <p class="stage__time">בערך שלוש דקות</p>
+      </div>
+      <div class="stage__body">
+        <div>
+          <p class="hint">המסנן מוצא מיילים שכתוב בנושא שלהם "קבלה" או "חשבונית", ומדביק להם את התווית. גם לישנים, וגם לכל מה שיגיע מעכשיו.</p>
+          <ol class="plain">
+            <li>לחצי כאן: <a class="btn btn--small" id="filterLink" target="_blank" rel="noopener">לפתוח את החיפוש בג'ימייל</a></li>
+            <li>בקצה של שורת החיפוש, לחצי על סמל אפשרויות החיפוש <svg class="i i--text" role="img" aria-label="סמל עם שני פסים ועיגולים"><use href="#i-tune"/></svg>.</li>
+            <li>ייפתח חלון חיפוש, והמילים כבר יהיו בשורת "נושא". למטה, לחצי <b>מסנן חדש</b>.</li>
+            <li>סמני <b>החלת התווית</b>, ובחרי מהרשימה <b>קבלות</b>.</li>
+            <li>סמני גם את השורה האחרונה, <b>החלת המסנן גם על שיחות תואמות</b>. ככה גם הקבלות הישנות ייכנסו.</li>
+            <li>לחצי שוב <b>מסנן חדש</b>.</li>
+          </ol>
+          <p class="note">יש לך כמה חשבונות ג'ימייל? הקישורים בדף פותחים את הראשון. בדקי למעלה שזה החשבון הנכון.</p>
+        </div>
+        <figure class="shot" aria-hidden="true">
+          <div class="scr">
+            <div class="search">
+              <svg class="i"><use href="#i-find"/></svg>
+              <span class="search__q">קבלה OR חשבונית …</span>
+              <span class="hot"><b class="badge">2</b><svg class="i"><use href="#i-tune"/></svg></span>
+            </div>
+            <div class="sheet">
+              <p class="sheet__row"><span>נושא</span><span class="sheet__val">קבלה OR חשבונית …</span></p>
+              <p class="sheet__row"><span><i class="bar bar--s"></i></span><i class="bar"></i></p>
+              <p class="sheet__btns"><span class="fake hot"><b class="badge">3</b>מסנן חדש</span><span class="fake fake--solid">חיפוש</span></p>
+            </div>
+          </div>
+          <div class="scr">
+            <p class="opt"><i class="cb"></i><i class="bar"></i></p>
+            <p class="opt"><i class="cb"></i><i class="bar bar--s"></i></p>
+            <p class="opt"><i class="cb"></i><i class="bar bar--s"></i></p>
+            <p class="opt hot"><b class="badge">4</b><i class="cb cb--on"></i><span>החלת התווית:</span><span class="sel">קבלות</span></p>
+            <p class="opt"><i class="cb"></i><i class="bar"></i></p>
+            <p class="opt"><i class="cb"></i><i class="bar bar--s"></i></p>
+            <p class="opt hot"><b class="badge">5</b><i class="cb cb--on"></i><span>החלת המסנן גם על שיחות תואמות.</span></p>
+            <span class="fake fake--solid hot"><b class="badge">6</b>מסנן חדש</span>
+          </div>
+          <figcaption>החלון של המסנן, בקיצור</figcaption>
+        </figure>
+      </div>
+      <div class="stage__nav"><button type="button" class="btn" data-next>המסנן מוכן</button><button type="button" class="link" data-back>חזרה</button></div>
+    </section>
+
+    <section class="stage" data-step="4" aria-labelledby="st4">
+      <div class="stage__head">
+        <h2 id="st4" tabindex="-1">תזכורת חודשית ביומן</h2>
+        <p class="stage__time">בערך דקה</p>
+      </div>
+      <p class="hint">ביום ראשון הראשון של כל חודש, בעשר בבוקר. בתזכורת יש קישור שפותח בג'ימייל רק את הקבלות שעוד לא נשלחו: כל מה שיש עליו "קבלות" ואין עליו "נשלחה". ויש בה גם הרשימה משלב 1.</p>
+      <div class="field">
+        <label for="start">מאיזה חודש עוד לא שלחת קבלות לרואה החשבון?</label>
+        <select id="start"></select>
+      </div>
+      <p><a class="btn cal" id="cal" target="_blank" rel="noopener">להוסיף ליומן של גוגל</a></p>
+      <p class="note">היומן נפתח עם תזכורת מוכנה. נשאר ללחוץ שם על <b>שמירה</b>.</p>
+      <div class="stage__nav"><button type="button" class="btn" data-next>שמרתי ביומן</button><button type="button" class="link" data-back>חזרה</button></div>
+    </section>
+
+    <section class="stage" data-step="5" aria-labelledby="st5">
+      <div class="stage__head">
+        <h2 id="st5" tabindex="-1">ניסיון ראשון: מה המזכירה כבר אספה?</h2>
+        <p class="stage__time">בערך דקה</p>
+      </div>
+      <p class="hint">המסנן כבר עבר על כל המיילים הישנים שלך. לחצי ותראי את כל הקבלות שנאספו לתווית אחת.</p>
+      <p class="try"><a class="btn" id="seeAll" target="_blank" rel="noopener">לראות את כל הקבלות שנאספו</a></p>
+      <p class="hint">ומה שעוד לא נשלח לרואה החשבון, מהחודש שבחרת והלאה:</p>
+      <p class="try"><a class="btn btn--line" id="tryNow" target="_blank" rel="noopener">לראות מה עוד לא נשלח</a></p>
+      <p class="note">רוצה לשלוח כבר עכשיו? הצעדים כתובים למטה, ב<a href="#month">כל חודש</a>.</p>
+      <div class="stage__nav"><button type="button" class="btn" data-next>סיימתי!</button><button type="button" class="link" data-back>חזרה</button></div>
+    </section>
+
+    <section class="stage stage--end" data-step="6" aria-labelledby="st6" hidden>
+      <div class="end">
+        <div class="end__text">
+          <h2 id="st6" tabindex="-1">המזכירה שלך מוכנה</h2>
+          <p class="end__lead">מעכשיו כל קבלה נכנסת לבד ל"קבלות". ביום ראשון הראשון של כל חודש, בעשר בבוקר, התזכורת תקפוץ<span id="nextDate"></span>, ושלוש דקות אחר כך החודש סגור.</p>
+          <p class="hint">מה עושים כשהתזכורת מגיעה, ומה עושים עם קבלה שלא נכנסה לבד, כתוב כאן למטה ב<a href="#after">אחרי ההגדרה</a>. כדאי לשמור את הדף.</p>
+        </div>
+        <div class="end__news">
+          <p><b>אהבת?</b> אני רחל ברונר, ופעם בשבוע אני שולחת טיפ קצר כזה, שחוסך זמן במחשב.</p>
+          <a class="btn" href="https://news.rachelbroner.co.il" target="_blank" rel="noopener">לקבל את הטיפ במייל</a>
+        </div>
+      </div>
+    </section>
+  </section>
 </div>
 
-<main class="wrap">
-
-  <div class="year" role="group" aria-label="בחירת שנה">
-    <button type="button" class="btn btn--small btn--line" id="yPrev">שנה קודמת</button>
-    <p class="year__now" aria-live="polite">הלוח של <span id="yNow">2026</span></p>
-    <button type="button" class="btn btn--small btn--line" id="yNext">שנה הבאה</button>
+<div class="after" id="after">
+ <div class="wrap">
+  <div class="after__head">
+    <h2>אחרי ההגדרה</h2>
+    <p>מה עושים כשהתזכורת מגיעה, וכשמשהו לא נכנס לבד. אפשר לחזור לכאן מתי שרוצים.</p>
   </div>
 
-  <section class="step" aria-labelledby="h1s">
-    <h2 id="h1s"><span class="num">1</span>על מה את משלמת באופן קבוע?</h2>
-    <p class="hint">לחצי על מה שמתאים לעסק שלך. אלה הקבלות שצריכות להגיע שוב ושוב, ולכן קל לשכוח אחת.</p>
-    <div class="chips" id="chips"></div>
-    <form class="add" id="addForm">
-      <label for="addName">משהו אחר:</label>
-      <input id="addName" type="text" maxlength="40" placeholder="למשל: חניה" autocomplete="off">
-      <button type="submit" class="btn btn--small">להוסיף</button>
-    </form>
-    <div id="rows" class="rows"></div>
+  <section class="part" id="month" aria-labelledby="pMonth">
+    <div class="part__head">
+      <h2 id="pMonth">כל חודש, כשהתזכורת מגיעה</h2>
+      <p class="part__time">בערך שלוש דקות</p>
+    </div>
+    <div class="stage__body">
+      <div>
+        <ol class="plain plain--big">
+          <li>לחצי על הקישור שבתזכורת. ג'ימייל ייפתח, ויראה רק קבלות שעוד לא נשלחו.</li>
+          <li>עברי על הרשימה שבתזכורת. משהו חסר? ראי למטה <a href="#missing">קבלה שלא נכנסה לבד</a>.</li>
+          <li>סמני את כולן: הריבוע הקטן שמעל הרשימה.</li>
+          <li>לחצי על שלוש הנקודות <b>⋮</b> ובחרי <b>העברה כקובץ מצורף</b>. כתבי את המייל של רואה החשבון ולחצי <b>שליחה</b>.</li>
+          <li>הקבלות עדיין מסומנות. לחצי על סמל התוויות <svg class="i i--text" role="img" aria-label="סמל של תווית"><use href="#i-tag"/></svg>, סמני <b>נשלחה</b> ואשרי. הן ייעלמו מהחיפוש של החודש הבא, ויישארו שמורות ב"קבלות".</li>
+        </ol>
+        <p class="note note--warn"><b>לפני הפעם הראשונה:</b> כל קבלה מגיעה לרואה החשבון כקובץ מייל (eml). כדאי לשלוח חודש אחד ולשאול אם נוח לו ככה.</p>
+      </div>
+      <figure class="shot" aria-hidden="true">
+        <div class="scr">
+          <div class="tools">
+            <span class="hot"><b class="badge">3</b><i class="cb cb--on"></i></span>
+            <i class="sq"></i><i class="sq"></i><i class="sq"></i>
+            <span class="tools__gap"></span>
+            <span class="hot"><b class="badge">5</b><svg class="i"><use href="#i-tag"/></svg></span>
+            <span class="hot"><b class="badge">4</b><svg class="i"><use href="#i-dots"/></svg></span>
+          </div>
+          <div class="menu">
+            <i class="bar"></i>
+            <span class="menu__pick">העברה כקובץ מצורף</span>
+            <i class="bar bar--s"></i>
+          </div>
+          <p class="mail"><i class="cb cb--on"></i><i class="bar"></i><span class="lbl">קבלות</span></p>
+          <p class="mail"><i class="cb cb--on"></i><i class="bar bar--s"></i><span class="lbl">קבלות</span></p>
+          <p class="mail"><i class="cb cb--on"></i><i class="bar"></i><span class="lbl">קבלות</span></p>
+        </div>
+        <figcaption>בראש הרשימה בג'ימייל</figcaption>
+      </figure>
+    </div>
   </section>
 
-  <section class="step" aria-labelledby="h2s">
-    <h2 id="h2s"><span class="num">2</span><span>מה כבר יש מ-<span data-y></span>?</span></h2>
-
-    <div class="how" role="group" aria-label="איך נוח לך לסמן?">
-      <button type="button" class="how__b" data-mode="self"><b>מסמנת לבד</b><span>פשוט ללחוץ, בלי AI</span></button>
-      <button type="button" class="how__b" data-mode="ai"><b>עם AI</b><span>הקבלות נקראות, והלוח מתמלא</span></button>
+  <section class="part" id="missing" aria-labelledby="pMiss">
+    <div class="part__head">
+      <h2 id="pMiss">קבלה שלא נכנסה לבד</h2>
     </div>
-
-    <div id="selfHelp" class="panel">
-      <ol class="plain">
-        <li>בחרי חודש, ולחצי בו על <b>לחפש בג'ימייל</b>. הקבלות של אותו חודש ייפתחו בלשונית חדשה.</li>
-        <li>בג'ימייל, סמני את הריבוע ליד כל מייל שהוא באמת קבלה.</li>
-        <li>למעלה, לחצי על שלוש הנקודות <b>⋮</b> ובחרי <b>העברה כקובץ מצורף</b>. כל הקבלות שסימנת נכנסות למייל אחד. שלחי אותו לרואה החשבון.</li>
-        <li>חזרי ללשונית של הלוח. באותו חודש, לחצי על המשבצת של כל מה ששלחת, למשל <b data-ex></b>. יופיע בה ✓.</li>
-        <li>לא הייתה הוצאה כזאת באותו חודש? לחצי על המשבצת פעמיים. יופיע בה קו, והיא לא תיחשב חסרה.</li>
-      </ol>
-      <p class="note"><b>לפני הפעם הראשונה:</b> כל קבלה מגיעה כקובץ מייל (eml). כדאי לשלוח חודש אחד ולשאול את רואה החשבון אם נוח לו ככה.</p>
-      <p class="note">החיפוש מוצא מיילים שכתוב בנושא שלהם "קבלה" או "חשבונית". הוא לא תופס הכול, ולפעמים מביא גם מיילים שאינם קבלות.</p>
-      <details class="more">
-        <summary>הקבלה היא קובץ במחשב, או רק קישור בתוך המייל</summary>
-        <p>קישור: הורידי את הקבלה למחשב. אחר כך, בחודש המתאים בלוח, לחצי על האטב <span class="clip__i clip__i--text" role="img" aria-label="סמל אטב"></span> ובחרי את הקובץ. בשלב 4 מורידים את כל מה שצירפת בקובץ אחד.</p>
-      </details>
-      <details class="more">
-        <summary>מעדיפה לאסוף בדרייב</summary>
-        <p>פתחי שם תיקייה אחת לשנה. בג'ימייל, עמדי עם העכבר על הקובץ המצורף, לחצי על סמל הדרייב (משולש עם פלוס) ובחרי את התיקייה. בלוח מסמנים רק ✓, ובשלב 4 מדביקים את הקישור לתיקייה.</p>
-      </details>
+    <div class="cases">
+      <div class="case">
+        <h3>קבלה אחת</h3>
+        <p>פתחי אותה, לחצי למעלה על סמל התוויות וסמני <b>קבלות</b>.</p>
+      </div>
+      <div class="case">
+        <h3>כל מה שמגיע מאותה חברה, מעכשיו</h3>
+        <p>פתחי מייל אחד שלה, לחצי על שלוש הנקודות <b>⋮</b> ובחרי <b>סינון הודעות מסוג זה</b>. אחר כך <b>מסנן חדש</b>, סמני <b>החלת התווית</b>, בחרי <b>קבלות</b> ולחצי שוב <b>מסנן חדש</b>.</p>
+      </div>
+      <div class="case">
+        <h3>קבלה מנייר</h3>
+        <p>צלמי או סרקי אותה ושלחי לעצמך במייל, עם הנושא "קבלה". המסנן יתפוס אותה.</p>
+      </div>
+      <div class="case">
+        <h3>קבלה שהיא רק קישור בתוך המייל</h3>
+        <p>הורידי את הקבלה למחשב, ושלחי אותה לעצמך כקובץ מצורף, עם הנושא "קבלה".</p>
+      </div>
     </div>
-
-    <div id="aiHelp" class="panel" hidden>
-      <ol class="plain">
-        <li>העתיקי את ההוראה הזאת:
-          <textarea id="prompt" class="code" readonly rows="9" aria-label="ההוראה ל-AI"></textarea>
-          <button type="button" class="btn btn--small" data-copy="prompt">להעתיק את ההוראה</button>
-        </li>
-        <li>פתחי את ה-AI שלך (ChatGPT, Claude, Gemini או אחר), הדביקי, וצרפי את הקבלות. יש הרבה? עדיף לצרף 10 בכל פעם.</li>
-        <li>העתיקי את התשובה והדביקי אותה כאן:
-          <textarea id="paste" rows="5" aria-label="התשובה מה-AI" placeholder="להדביק כאן"></textarea>
-          <button type="button" class="btn" id="fillBtn">למלא את הלוח</button>
-          <p id="fillMsg" class="msg" role="status"></p>
-        </li>
-        <li>בחרי מהמחשב את אותם קבצים. כל קבלה תיכנס לבד לחודש שלה.
-          <span class="pick"><input type="file" id="bulk" multiple accept=".pdf,image/*"><label class="btn" for="bulk">לבחור את הקבצים</label></span>
-          <p id="bulkMsg" class="msg" role="status"></p>
-        </li>
-      </ol>
-      <p class="note note--warn"><b>לפני שמעלים:</b> לא להעלות קבלות שיש בהן תעודת זהות, פרטים של לקוחות או מידע רפואי. ואחרי שהלוח מתמלא, לעבור על הסכומים. AI טועה לפעמים.</p>
-      <div id="list"></div>
-    </div>
-
-    <p class="paper-tip"><b>קבלה מנייר?</b> צלמי או סרקי אותה ושלחי לעצמך במייל, עם הנושא "קבלה". גם היא תופיע בחיפוש, בחודש שבו שלחת.</p>
-
-    <p class="note note--warn" id="noRows"><b>עוד אין מה לסמן.</b> קודם בחרי בשלב 1 על מה את משלמת, והשמות יופיעו כאן בכל חודש.</p>
-    <ul class="months" id="months"></ul>
   </section>
 
-  <section class="step" aria-labelledby="h3s">
-    <h2 id="h3s"><span class="num">3</span><span>מה חסר מ-<span data-y></span>?</span></h2>
-    <div id="missing" aria-live="polite"></div>
-  </section>
-
-  <section class="step" aria-labelledby="h4s">
-    <h2 id="h4s"><span class="num">4</span>שולחות לרואה החשבון</h2>
-    <p class="hint" id="zipText"></p>
-    <button type="button" class="btn zip" id="zipBtn">להוריד את כל הקבלות בקובץ אחד</button>
-    <p id="zipMsg" class="msg" role="status"></p>
-    <div id="fileList"></div>
-    <div class="drive">
-      <label for="drive"><b>הקבלות בדרייב?</b> הדביקי כאן את הקישור לתיקייה, והוא ייכנס למייל:</label>
-      <input type="url" id="drive" dir="ltr" autocomplete="off" placeholder="https://drive.google.com/...">
-      <p id="driveMsg" class="msg" role="status"></p>
-      <p class="note">בדרייב, לחצי על "שיתוף" והוסיפי רק את המייל של רואה החשבון. לא לבחור "כל מי שיש לו את הקישור".</p>
+  <section class="part" aria-labelledby="pYear">
+    <div class="part__head">
+      <h2 id="pYear">שנה שלמה לרואה החשבון</h2>
     </div>
-    <p class="hint mail-hint" id="mailHint"></p>
-    <textarea id="mail" class="code" readonly rows="8" aria-label="המייל לרואה החשבון"></textarea>
-    <div class="row-btns">
-      <button type="button" class="btn" data-copy="mail">להעתיק את המייל</button>
-      <button type="button" class="btn btn--line" id="printBtn">להדפיס את הלוח</button>
-    </div>
-    <p class="note">הקבצים שמורים רק בדפדפן הזה. כדאי להוריד אותם בסוף כל פעם, ובמחשב משותף גם למחוק (הכפתור למטה).</p>
+    <p class="hint">בסוף השנה, או כשמבקשים שנה קודמת: כל הקבלות של אותה שנה בחיפוש אחד. שולחים בדיוק כמו בכל חודש.</p>
+    <p class="years" id="years"></p>
+    <p class="note">ג'ימייל מראה 50 מיילים בכל עמוד. יש יותר? שלחי עמוד אחרי עמוד.</p>
   </section>
+ </div>
+</div>
 
-  <section class="step" aria-labelledby="h6s">
-    <h2 id="h6s"><span class="num">5</span>להזכיר לך כל חודש?</h2>
-    <p class="hint">ביום ראשון הראשון של כל חודש, כמה דקות לקבלות של החודש שנגמר. לחיצה אחת פותחת את היומן של גוגל עם תזכורת מוכנה. נשאר ללחוץ שם על "שמירה".</p>
-    <a class="btn zip" id="cal" target="_blank" rel="noopener">להוסיף תזכורת ליומן</a>
-  </section>
-
+<div class="wrap">
   <section class="me" aria-labelledby="h5s">
     <div>
       <h2 id="h5s">קבלות הן רק דבר אחד. מה עוד חוזר אצלך כל חודש?</h2>
@@ -175,13 +304,10 @@
   <footer class="foot">
     <a href="https://rachelbroner.co.il/"><img src="logo-name.png" alt="רחל ברונר, לאתר" width="206" height="27"></a>
     <p>נתקעת? כתבי לי באיזה שלב: <a href="mailto:rachel@rachelbroner.co.il" dir="ltr">rachel@rachelbroner.co.il</a></p>
-    <p id="wipeBox"><button type="button" class="link" id="wipe">למחוק את כל מה שרשמתי</button></p>
   </footer>
+</div>
 </main>
 
-<input type="file" id="pick" multiple accept=".pdf,image/*" hidden>
-<div class="toast" id="toast" role="status"></div>
-<div class="print" id="print"></div>
 <script src="board.js"></script>
 </body>
 </html>
