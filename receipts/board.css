@@ -32,7 +32,7 @@ button { cursor: pointer; }
 
 /* פתיח */
 .top { background: var(--navy); color: #fff; overflow: hidden; }
-.top__in { display: grid; grid-template-columns: 1fr 230px; gap: 48px; align-items: center; }
+.top__in { display: grid; grid-template-columns: 1fr 320px; gap: 56px; align-items: center; }
 .top__text { padding-block: 38px 40px; }
 .by { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 14px; color: #C9D2E6; font-size: 1rem; text-decoration: none; }
 .by img { width: auto; height: 24px; }
@@ -40,7 +40,23 @@ button { cursor: pointer; }
 .top h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); }
 .top__lead { margin-top: 12px; font-size: 1.2rem; line-height: 1.5; max-width: 46ch; }
 .top__calm { margin-top: 12px; color: #C9D2E6; max-width: 52ch; }
-.top__slip { transform: rotate(-4deg); font-size: .9rem; color: var(--ink); }
+/* פתק אישי מרחל, על נייר קרוע כמו קבלה */
+.letter { padding: 22px 24px 34px; transform: rotate(-2.5deg); background: var(--paper); color: var(--ink); font-size: 1.05rem; line-height: 1.55; -webkit-mask: var(--torn); mask: var(--torn); }
+.letter__sign { margin-top: 14px; }
+.letter__sign b { display: block; color: var(--navy); font: 400 1.6rem/1.1 "Secular One", "Heebo", Arial, sans-serif; }
+.letter__sign span { color: var(--ink-2); font-size: .9rem; }
+
+/* כל כמה זמן: שלוש אפשרויות, נראות כמו הכפתורים העגולים */
+fieldset.field { padding: 0; border: 0; }
+fieldset.field legend { padding: 0; font-weight: 600; }
+.seg { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.seg label { position: relative; cursor: pointer; }
+.seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.seg span { display: block; padding: 7px 18px; border: 2px solid var(--line); border-radius: 99px; background: #fff; font-weight: 500; }
+.seg label:hover span { border-color: var(--ink); }
+.seg input:checked + span { border-color: var(--navy); background: var(--navy); color: #fff; }
+.seg input:focus-visible + span { outline: 3px solid #2F6FDE; outline-offset: 2px; }
+fieldset.field .note { margin-top: 10px; }
 
 /* קבלה: הנייר, השוליים הקרועים והחותמת */
 .slip { position: relative; }
@@ -219,8 +235,8 @@ select:focus, input:focus { border-color: var(--navy); }
 }
 @media (max-width: 800px) {
   .top__in { grid-template-columns: 1fr; gap: 0; }
-  .top__text { padding-block: 28px 30px; }
-  .top__slip { display: none; }
+  .top__text { padding-block: 28px 22px; }
+  .letter { max-width: 440px; margin-bottom: 34px; transform: rotate(-1.5deg); }
   .me, .end { grid-template-columns: 1fr; padding: 28px 24px; }
 }
 @media (max-width: 480px) {

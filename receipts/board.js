@@ -20,30 +20,45 @@
   function pendingQuery() { var d = startDate(); d.setDate(0); return "label:" + LABEL + " -label:" + SENT + " after:" + ymd(d); }
   function yearQuery(y) { return "label:" + LABEL + " after:" + (y - 1) + "/12/31 before:" + (y + 1) + "/1/1"; }
 
-  /* ---------- היומן ---------- */
-  function firstSunday() {
-    var n = new Date();
-    for (var i = 0; i < 3; i++) {
+  /* ---------- היומן: כל חודש, כל חודשיים (אחרי ינואר–פברואר, מרץ–אפריל...) או פעם בשנה, בינואר ---------- */
+  var PAGE = "https://rachelbroner.co.il/receipts/";
+  var FREQ = {
+    1:  { rule: "RRULE:FREQ=MONTHLY;BYDAY=1SU", title: "הקבלות של החודש שנגמר", fits: function () { return true; } },
+    2:  { rule: "RRULE:FREQ=MONTHLY;INTERVAL=2;BYDAY=1SU", title: "הקבלות של החודשיים שנגמרו", fits: function (m) { return m % 2 === 0; } },
+    12: { rule: "RRULE:FREQ=YEARLY;BYMONTH=1;BYDAY=1SU", title: "הקבלות של השנה שנגמרה", fits: function (m) { return m === 0; } }
+  };
+  function freq() { var r = document.querySelector('input[name="freq"]:checked'); return r ? +r.value : 1; }
+  /* ביום ראשון הראשון של החודש, בעשר. בחודשיים: בחודש שאחרי תקופת דיווח (ינואר, מרץ, מאי...) */
+  function firstReminder() {
+    var n = new Date(), f = FREQ[freq()];
+    for (var i = 0; i < 15; i++) {
       var d = new Date(n.getFullYear(), n.getMonth() + i, 1, 10);
       d.setDate(1 + (7 - d.getDay()) % 7);
-      if (d > n) return d;
+      if (d > n && f.fits(d.getMonth())) return d;
     }
   }
   function calendarLink() {
-    var d = firstSunday(), day = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+    var f = FREQ[freq()], d = firstReminder(), day = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
     var list = items.filter(function (it) { return it.on; }).map(function (it) { return it.name + (it.bi ? " (פעם בחודשיים)" : ""); });
     var text = "הקבלות שעוד לא נשלחו:\n" + gmail(pendingQuery()) + "\n\n" +
       (list.length ? "לבדוק שהגיעו: " + list.join(", ") + ".\n\n" : "") +
       "לסמן את כולן, שלוש הנקודות ⋮, \"העברה כקובץ מצורף\" ולשלוח לרואה החשבון. אחר כך סמל התוויות: \"" + SENT + "\"." +
-      (location.protocol === "https:" ? "\n\nההסבר המלא: " + location.origin + location.pathname : "");
-    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("הקבלות של החודש שנגמר") +
-      "&dates=" + day + "T100000/" + day + "T101500&ctz=Asia/Jerusalem&recur=" + encodeURIComponent("RRULE:FREQ=MONTHLY;BYDAY=1SU") +
+      "\n\nהמזכירה האישית לקבלות, מאת רחל ברונר\n" + PAGE;
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(f.title) +
+      "&dates=" + day + "T100000/" + day + "T101500&ctz=Asia/Jerusalem&recur=" + encodeURIComponent(f.rule) +
       "&details=" + encodeURIComponent(text);
+  }
+  function whenText() {
+    var k = freq(), d = firstReminder(), first = d.getDate() + " ב" + MONTHS[d.getMonth()] + (k === 12 ? " " + d.getFullYear() : "");
+    if (k === 2) return "פעם בחודשיים, ביום ראשון הראשון של החודש בעשר בבוקר, התזכורת תקפוץ (בפעם הראשונה ב-" + first + "), ושלוש דקות אחר כך החודשיים סגורים.";
+    if (k === 12) return "פעם בשנה, ביום ראשון הראשון של ינואר בעשר בבוקר, התזכורת תקפוץ (בפעם הראשונה ב-" + first + "), ומשם שולחים את כל השנה בבת אחת.";
+    return "ביום ראשון הראשון של כל חודש, בעשר בבוקר, התזכורת תקפוץ (בפעם הראשונה ב-" + first + "), ושלוש דקות אחר כך החודש סגור.";
   }
 
   function update() {
     $("cal").href = calendarLink();
     $("tryNow").href = gmail(pendingQuery());
+    $("when").textContent = whenText();
   }
 
   /* ---------- מה צריך להגיע ---------- */
@@ -78,17 +93,33 @@
     update();
   });
 
-  /* ---------- מאיזה חודש: ברירת המחדל היא החודש שנגמר ---------- */
+  /* ---------- מאיזה חודש עוד לא נשלח: ברירת מחדל לפי התדירות, עד שבוחרים בעצמך ----------
+     כל חודש: החודש שנגמר. כל חודשיים: תחילת התקופה שעוד לא דווחה. פעם בשנה: ינואר של השנה שמדווחים עליה. */
+  var startTouched = false;
+  function defaultStart() {
+    var n = new Date(), y = n.getFullYear(), m = n.getMonth(), k = freq();
+    if (k === 12) return new Date(m === 0 ? y - 1 : y, 0, 1);
+    if (k === 2) return new Date(y, m % 2 === 1 ? m - 1 : m - 2, 1);
+    return new Date(y, m - 1, 1);
+  }
+  function setStart() {
+    if (startTouched) return;
+    var d = defaultStart();
+    $("start").value = d.getFullYear() + "-" + (d.getMonth() + 1);
+  }
   (function () {
     var sel = $("start"), n = new Date();
     for (var i = 0; i < 13; i++) {
       var d = new Date(n.getFullYear(), n.getMonth() - i, 1), o = document.createElement("option");
       o.value = d.getFullYear() + "-" + (d.getMonth() + 1);
       o.textContent = MONTHS[d.getMonth()] + " " + d.getFullYear();
-      if (i === 1) o.selected = true;
       sel.appendChild(o);
     }
-    sel.addEventListener("change", update);
+    setStart();
+    sel.addEventListener("change", function () { startTouched = true; update(); });
+    [].forEach.call(document.querySelectorAll('input[name="freq"]'), function (r) {
+      r.addEventListener("change", function () { setStart(); update(); });
+    });
   })();
 
   /* ---------- שנה שלמה ---------- */
@@ -132,11 +163,6 @@
       head.focus({ preventScroll: true });
     }
   }
-  function nextDateText() {
-    var d = firstSunday();
-    return " (בפעם הראשונה ב-" + d.getDate() + " ב" + MONTHS[d.getMonth()] + ")";
-  }
-
   document.documentElement.classList.add("js");
   stages.forEach(function (s) {
     var n = +s.getAttribute("data-step");
@@ -154,7 +180,6 @@
 
   $("filterLink").href = gmail(WORDS);
   $("seeAll").href = gmail("label:" + LABEL);
-  $("nextDate").textContent = nextDateText();
   drawChips();
   update();
   show(1);
